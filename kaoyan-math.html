@@ -1,0 +1,4627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>研究生养成记</title>
+<style>
+/* ============ CSS Variables & Reset ============ */
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-alt: #f1f5f9;
+  --text: #1e293b;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-light: #818cf8;
+  --primary-bg: #eef2ff;
+  --accent: #f59e0b;
+  --success: #10b981;
+  --danger: #ef4444;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+  --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.07), 0 2px 4px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.1), 0 4px 6px rgba(0,0,0,0.05);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #334155;
+  --text: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --border: #334155;
+  --primary: #818cf8;
+  --primary-light: #a5b4fc;
+  --primary-bg: #1e1b4b;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow: 0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md: 0 4px 6px rgba(0,0,0,0.3);
+  --shadow-lg: 0 10px 15px rgba(0,0,0,0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  transition: background var(--transition), color var(--transition);
+}
+
+/* ============ Scrollbar ============ */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--text-muted); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-secondary); }
+
+/* ============ Navbar ============ */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  transition: background var(--transition), border var(--transition);
+}
+.nav-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-center {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-center .btn {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: all var(--transition);
+}
+.nav-center .btn:hover {
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-decoration: none;
+}
+.nav-logo .icon {
+  width: 36px;
+  height: 36px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.1rem;
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.nav-search-input {
+  width: 160px;
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-alt);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-family: inherit;
+  outline: none;
+  transition: all var(--transition);
+}
+.nav-search-input:focus {
+  border-color: var(--primary-light);
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.1);
+  width: 200px;
+}
+.nav-search-input::placeholder { color: var(--text-muted); }
+.btn {
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition);
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+.btn-ghost:hover { background: var(--surface-alt); color: var(--text); }
+.btn-primary {
+  background: var(--primary);
+  color: #fff;
+}
+.btn-primary:hover {
+  background: var(--primary-light);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+.btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+.btn-icon {
+  width: 38px; height: 38px; padding: 0;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: var(--radius-sm); font-size: 1.1rem;
+}
+
+/* ============ Hero ============ */
+.hero {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 50%, #a855f7 100%);
+  color: #fff;
+  padding: 80px 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30Z' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='1'/%3E%3C/svg%3E");
+  opacity: 0.5;
+}
+.hero-content { position: relative; z-index: 1; max-width: 700px; margin: 0 auto; }
+.hero h1 {
+  font-size: 2.8rem; font-weight: 800; margin-bottom: 16px; letter-spacing: -0.02em;
+  background: linear-gradient(90deg, #fff, #c7d2fe, #e9d5ff, #fff);
+  background-size: 300% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+.hero p { font-size: 1.15rem; opacity: 0.9; margin-bottom: 32px; }
+
+/* Animated question page title */
+.q-page-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light), var(--primary));
+  background-size: 200% 100%;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: qShimmer 2.5s ease-in-out infinite;
+}
+@keyframes qShimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Study heatmap */
+.heatmap { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 8px; }
+.heatmap-day {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  background: var(--border);
+  transition: transform 0.15s ease;
+}
+.heatmap-day:hover { transform: scale(1.5); z-index: 2; }
+.heatmap-day.studied { background: #4ade80; }
+.heatmap-day.streak { background: #22c55e; }
+
+/* Mini knowledge graph in stats */
+.mini-kg {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.mini-kg h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--text-secondary);
+}
+.mini-kg-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.mini-kg-node {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 0.73rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: #fff;
+}
+.mini-kg-node:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* ============ Ginkgo Tree ============ */
+.ginkgo-scene {
+  position: relative;
+  height: 240px;
+  margin: 0 auto;
+  max-width: 320px;
+}
+.ginkgo-ground {
+  position: absolute;
+  bottom: 0; left: 5%; right: 5%;
+  height: 8px;
+  background: linear-gradient(90deg, #92400e, #a16207, #92400e);
+  border-radius: 4px;
+}
+.ginkgo-trunk {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 100px;
+  background: linear-gradient(180deg, #b45309 0%, #92400e 50%, #78350f 100%);
+  border-radius: 8px 8px 2px 2px;
+  transition: height 0.8s ease, width 0.8s ease;
+}
+.ginkgo-branch {
+  position: absolute;
+  width: 6px;
+  background: #92400e;
+  border-radius: 3px;
+  transition: all 0.8s ease;
+}
+.gb-left { height: 30px; top: 14px; left: -18px; transform: rotate(-35deg); transform-origin: bottom right; }
+.gb-right { height: 28px; top: 20px; right: -18px; transform: rotate(35deg); transform-origin: bottom left; }
+
+/* Ginkgo canopy */
+.ginkgo-canopy {
+  position: absolute;
+  bottom: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0; height: 0;
+  transition: all 0.8s ease;
+}
+
+/* Ginkgo leaves - fan shaped */
+.ginkgo-leaf {
+  position: absolute;
+  width: 30px; height: 30px;
+  clip-path: polygon(50% 0%, 100% 30%, 85% 70%, 60% 100%, 50% 85%, 40% 100%, 15% 70%, 0% 30%);
+  opacity: 0;
+  transform: scale(0);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+/* Ginkgo golden color variants */
+.ginkgo-leaf:nth-child(3n+1) { background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+.ginkgo-leaf:nth-child(3n+2) { background: linear-gradient(135deg, #fde68a, #d97706); }
+.ginkgo-leaf:nth-child(3n+0) { background: linear-gradient(135deg, #fcd34d, #b45309); }
+
+/* Leaf positions - fanning out from trunk top */
+.gl-l1 { left: -65px; top: -15px; transform-origin: bottom right; }
+.gl-l2 { left: -58px; top: -35px; transform-origin: bottom right; }
+.gl-l3 { left: -45px; top: -52px; transform-origin: bottom right; }
+.gl-l4 { left: -28px; top: -65px; transform-origin: bottom right; }
+.gl-l5 { left: -50px; top: -5px; transform-origin: bottom right; }
+.gl-l6 { left: -40px; top: -40px; transform-origin: bottom right; }
+.gl-l7 { left: -20px; top: -55px; transform-origin: bottom right; }
+.gl-l8 { left: -35px; top: -20px; transform-origin: bottom right; }
+
+.gl-r1 { right: -65px; top: -15px; transform-origin: bottom left; }
+.gl-r2 { right: -58px; top: -35px; transform-origin: bottom left; }
+.gl-r3 { right: -45px; top: -52px; transform-origin: bottom left; }
+.gl-r4 { right: -28px; top: -65px; transform-origin: bottom left; }
+.gl-r5 { right: -50px; top: -5px; transform-origin: bottom left; }
+.gl-r6 { right: -40px; top: -40px; transform-origin: bottom left; }
+.gl-r7 { right: -20px; top: -55px; transform-origin: bottom left; }
+.gl-r8 { right: -35px; top: -20px; transform-origin: bottom left; }
+
+.gl-top1 { left: -22px; top: -75px; transform-origin: bottom center; }
+.gl-top2 { right: -22px; top: -75px; transform-origin: bottom center; }
+.gl-top3 { left: -10px; top: -82px; transform-origin: bottom center; }
+.gl-top4 { right: -10px; top: -82px; transform-origin: bottom center; }
+.gl-top5 { left: 0; top: -88px; transform-origin: bottom center; }
+.gl-top6 { right: 0; top: -85px; transform-origin: bottom center; }
+
+/* Growth stages */
+.ginkgo-scene.stage-0 .ginkgo-trunk { height: 40px; width: 10px; }
+.ginkgo-scene.stage-0 .ginkgo-branch { height: 0; }
+.ginkgo-scene.stage-0 .ginkgo-leaf { opacity: 0; transform: scale(0); }
+
+.ginkgo-scene.stage-1 .ginkgo-trunk { height: 60px; width: 14px; }
+.ginkgo-scene.stage-1 .gb-left { height: 18px; }
+.ginkgo-scene.stage-1 .gb-right { height: 16px; }
+.ginkgo-scene.stage-1 .gl-top1,.ginkgo-scene.stage-1 .gl-top2,.ginkgo-scene.stage-1 .gl-l4,.ginkgo-scene.stage-1 .gl-r4,
+.ginkgo-scene.stage-1 .gl-top3,.ginkgo-scene.stage-1 .gl-top4,.ginkgo-scene.stage-1 .gl-l2,.ginkgo-scene.stage-1 .gl-r2 { opacity: 1; transform: scale(1); }
+
+.ginkgo-scene.stage-2 .ginkgo-trunk { height: 80px; width: 18px; }
+.ginkgo-scene.stage-2 .gb-left { height: 26px; }
+.ginkgo-scene.stage-2 .gb-right { height: 24px; }
+.ginkgo-scene.stage-2 .gl-l1,.ginkgo-scene.stage-2 .gl-l2,.ginkgo-scene.stage-2 .gl-l3,.ginkgo-scene.stage-2 .gl-l4,
+.ginkgo-scene.stage-2 .gl-r1,.ginkgo-scene.stage-2 .gl-r2,.ginkgo-scene.stage-2 .gl-r3,.ginkgo-scene.stage-2 .gl-r4,
+.ginkgo-scene.stage-2 .gl-top1,.ginkgo-scene.stage-2 .gl-top2,.ginkgo-scene.stage-2 .gl-top3,.ginkgo-scene.stage-2 .gl-top4,
+.ginkgo-scene.stage-2 .gl-l6,.ginkgo-scene.stage-2 .gl-r6 { opacity: 1; transform: scale(1); }
+
+.ginkgo-scene.stage-3 .ginkgo-trunk { height: 100px; width: 20px; }
+.ginkgo-scene.stage-3 .gb-left { height: 30px; }
+.ginkgo-scene.stage-3 .gb-right { height: 28px; }
+.ginkgo-scene.stage-3 .ginkgo-leaf { opacity: 1; transform: scale(1); }
+.ginkgo-scene.stage-3 .gl-top5,.ginkgo-scene.stage-3 .gl-top6 { opacity: 0; transform: scale(0); }
+
+.ginkgo-scene.stage-4 .ginkgo-trunk { height: 115px; width: 22px; }
+.ginkgo-scene.stage-4 .gb-left { height: 36px; left: -22px; }
+.ginkgo-scene.stage-4 .gb-right { height: 34px; right: -22px; }
+.ginkgo-scene.stage-4 .ginkgo-leaf { opacity: 1; transform: scale(1); }
+.ginkgo-scene.stage-4 .ginkgo-canopy {
+  filter: drop-shadow(0 0 15px rgba(251,191,36,0.4));
+}
+
+/* Watering can button - above tree */
+.btn-water {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 28px;
+  border: 2px solid #22c55e;
+  border-radius: 28px;
+  background: #f0fdf4;
+  color: #16a34a;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  margin-bottom: 4px;
+}
+.btn-water:hover {
+  background: #22c55e;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(34,197,94,0.35);
+}
+.btn-water:active { transform: scale(0.93); }
+.btn-water.done {
+  border-color: #86efac;
+  background: #f0fdf4;
+  color: #86efac;
+  cursor: default;
+  pointer-events: none;
+}
+.water-icon {
+  font-size: 1.2rem;
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+.btn-water:not(.done):hover .water-icon { transform: rotate(-35deg); }
+
+/* Water drops fall from button area down onto tree */
+.water-drops {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  pointer-events: none;
+  z-index: 5;
+}
+.water-drop {
+  position: absolute;
+  width: 5px; height: 10px;
+  background: #60a5fa;
+  border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  animation: dropBounce 1s ease-in forwards;
+}
+@keyframes dropBounce {
+  0% { transform: translateY(-40px); opacity: 0; }
+  15% { opacity: 0.9; }
+  50% { transform: translateY(100px); opacity: 0.6; }
+  100% { transform: translateY(160px); opacity: 0; }
+}
+
+/* ============ Mode Toggle ============ */
+.mode-toggle {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.mode-btn {
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-family: inherit;
+  transition: all 0.25s ease;
+}
+.mode-btn:hover { border-color: var(--primary-light); color: var(--primary); }
+.mode-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ============ Single Question Mode ============ */
+.single-q-container {
+  animation: fadeIn 0.3s ease;
+}
+.single-q-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  gap: 12px;
+}
+.single-q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 32px;
+  transition: all 0.3s ease;
+  animation: fadeInUp 0.35s ease;
+}
+.single-q-card:hover {
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+  transform: translateY(-2px);
+}
+.single-q-num {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 16px;
+}
+.single-q-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  max-height: 5em;
+  overflow: hidden;
+}
+.single-q-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.single-q-opt {
+  padding: 14px 18px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+  border: 2px solid transparent;
+  user-select: none;
+}
+.single-q-opt:active { transform: scale(0.98); }
+.single-q-opt:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary-light);
+  transform: translateX(4px);
+}
+.single-q-opt.correct { background: #d1fae5; border-color: #10b981; color: #065f46; }
+.single-q-opt.wrong-choice { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+
+/* Big action buttons */
+.q-actions-big {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.btn-action {
+  flex: 1;
+  min-width: 80px;
+  padding: 10px 14px;
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: var(--surface);
+  color: var(--text);
+  position: relative;
+  overflow: hidden;
+}
+.btn-action::after {
+  content: ''; position: absolute; inset: 0;
+  background: currentColor; opacity: 0; transition: opacity 0.3s ease;
+}
+.btn-action:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+.btn-action:active { transform: scale(0.97); }
+.btn-action.btn-green { border-color: #10b981; color: #10b981; }
+.btn-action.btn-green:hover { background: #10b981; color: #fff; }
+.btn-action.btn-red { border-color: #ef4444; color: #ef4444; }
+.btn-action.btn-red:hover { background: #ef4444; color: #fff; }
+.btn-action.btn-blue { border-color: #4f46e5; color: #4f46e5; }
+.btn-action.btn-blue:hover { background: #4f46e5; color: #fff; }
+.btn-action.btn-done { background: #10b981; color: #fff; border-color: #10b981; }
+.btn-action.btn-wrong { background: #ef4444; color: #fff; border-color: #ef4444; }
+
+/* Card hover animation */
+.question-card {
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.question-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+/* Answer reveal animation */
+.answer-reveal {
+  animation: slideDown 0.35s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; max-height: 0; }
+  to { opacity: 1; max-height: 600px; }
+}
+.hero-stats {
+  display: flex; justify-content: center; gap: 48px; flex-wrap: wrap;
+}
+.hero-stat { text-align: center; }
+.hero-stat .num { font-size: 2.2rem; font-weight: 800; }
+.hero-stat .label { font-size: 0.85rem; opacity: 0.8; margin-top: 4px; }
+
+/* ============ Layout ============ */
+.container { max-width: 1280px; margin: 0 auto; padding: 32px 24px; }
+
+/* ============ Page Switching ============ */
+#frontPage { display: block; }
+#frontPage.hidden, .page-hidden { display: none; }
+#questionPage { display: none; }
+#questionPage.visible, .page-visible { display: block; }
+
+/* ============ Discipline Cards (5-card grid) ============ */
+.discipline-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+  margin-bottom: 40px;
+}
+.discipline-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.discipline-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+.discipline-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 16px;
+  color: #fff;
+}
+.discipline-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.discipline-subtitle {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.discipline-badge {
+  display: inline-block;
+  padding: 3px 14px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+.discipline-badge.soon {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+/* ============ Stats Panel (on front page) ============ */
+.stats-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 28px;
+  box-shadow: var(--shadow-sm);
+}
+.stats-panel-header {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-secondary);
+  letter-spacing: 0.02em;
+}
+.stats-panel-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.sp-item {
+  text-align: center;
+  padding: 10px 8px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  transition: background var(--transition);
+}
+.sp-num {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1.2;
+}
+.sp-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+/* Animated stat cards */
+.sp-anim {
+  animation: statPulse 2s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.15s);
+}
+.sp-anim:nth-child(1) { --i: 0; }
+.sp-anim:nth-child(2) { --i: 1; }
+.sp-anim:nth-child(3) { --i: 2; }
+.sp-anim:nth-child(4) { --i: 3; }
+.sp-anim:nth-child(5) { --i: 4; }
+.sp-anim:nth-child(6) { --i: 5; }
+.sp-anim:nth-child(7) { --i: 6; }
+.sp-anim:nth-child(8) { --i: 7; }
+@keyframes statPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+.sp-subject-tags {
+  display: flex; gap: 4px; justify-content: center; flex-wrap: wrap;
+}
+.sp-tag {
+  font-size: 0.65rem; padding: 2px 7px; border-radius: 4px; font-weight: 600;
+}
+.sp-tag-gs { background: #eef2ff; color: #4f46e5; }
+.sp-tag-xd { background: #fef3c7; color: #d97706; }
+.sp-tag-gl { background: #d1fae5; color: #059669; }
+
+/* ============ Study Calendar ============ */
+.study-calendar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.sc-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;
+}
+.sc-title { font-size: 0.72rem; font-weight: 600; color: var(--text-secondary); }
+.sc-month { font-size: 0.68rem; color: var(--primary); font-weight: 600; }
+.sc-count { font-size: 0.62rem; color: var(--text-muted); }
+.sc-weekdays {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  text-align: center; font-size: 0.52rem; color: var(--text-muted);
+  margin-bottom: 1px; font-weight: 600;
+}
+.sc-days {
+  display: grid; grid-template-columns: repeat(7, 1fr);
+  gap: 0px; text-align: center;
+}
+.sc-day {
+  aspect-ratio: 1.4;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.55rem; border-radius: 2px; padding: 1px 0;
+  color: var(--text-secondary); transition: all 0.2s ease;
+}
+.sc-day.studied {
+  background: #4ade80; color: #fff; font-weight: 700;
+  animation: dayPop 0.3s ease;
+}
+.sc-day.today {
+  border: 2px solid var(--primary); font-weight: 700; color: var(--primary);
+}
+.sc-day.other-month { color: var(--text-muted); opacity: 0.4; }
+@keyframes dayPop {
+  0% { transform: scale(0.5); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ============ Back Button (top-left) ============ */
+.btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 16px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-family: inherit;
+  transition: all var(--transition);
+  margin-bottom: 12px;
+  margin-top: 8px;
+}
+.btn-back:hover {
+  background: var(--surface-alt);
+  border-color: var(--primary-light);
+  color: var(--primary);
+}
+.question-page-back {
+  position: absolute;
+  top: 12px;
+  left: 20px;
+  z-index: 10;
+}
+
+@media (max-width: 768px) {
+  .stats-panel-grid { grid-template-columns: repeat(4, 1fr); }
+  .sp-num { font-size: 1.1rem; }
+  .sp-label { font-size: 0.68rem; }
+}
+@media (max-width: 480px) {
+  .stats-panel-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ============ Section Titles ============ */
+.section-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+.section-header h2 {
+  font-size: 1.8rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.section-header p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ============ Topic Filter ============ */
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+  justify-content: center;
+}
+.filter-chip {
+  padding: 8px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all var(--transition);
+  font-family: inherit;
+}
+.filter-chip:hover { border-color: var(--primary); color: var(--primary); }
+.filter-chip.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+/* ============ Subject Cards ============ */
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.subject-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.subject-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+.subject-card .subject-icon {
+  width: 48px; height: 48px;
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 16px;
+}
+.icon-gaoshu { background: #eef2ff; color: #4f46e5; }
+.icon-xiandai { background: #fef3c7; color: #d97706; }
+.icon-gailv { background: #d1fae5; color: #059669; }
+
+.subject-card h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 4px; }
+.subject-card .subject-subtitle { color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 12px; }
+.subject-card .chapter-list { list-style: none; }
+.subject-card .chapter-list li {
+  padding: 4px 0;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  display: flex; align-items: center; gap: 8px;
+}
+.subject-card .chapter-list li::before {
+  content: '';
+  width: 5px; height: 5px;
+  background: var(--text-muted);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.subject-card .subject-progress {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ============ Progress Bar ============ */
+.progress-bar {
+  height: 6px;
+  background: var(--surface-alt);
+  border-radius: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+}
+.progress-bar .fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary), var(--primary-light));
+  border-radius: 3px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ============ Search ============ */
+.search-wrapper {
+  position: relative;
+  max-width: 500px;
+  margin: 0 auto 32px;
+}
+.search-input {
+  width: 100%;
+  padding: 14px 48px 14px 20px;
+  border: 2px solid var(--border);
+  border-radius: 28px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all var(--transition);
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+}
+.search-icon {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  font-size: 1.2rem;
+  pointer-events: none;
+}
+
+/* ============ Question Page Layout ============ */
+.q-layout {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.q-sidebar {
+  width: 180px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.q-sidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.q-sidebar-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.q-filter-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.q-filter-stack .filter-chip {
+  text-align: left;
+  font-size: 0.78rem;
+  padding: 5px 12px;
+  border-radius: 6px;
+  width: 100%;
+}
+.q-main {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Hide old search wrapper on question page */
+#questionPage .search-wrapper { display: none; }
+
+@media (max-width: 768px) {
+  .q-layout { flex-direction: column; }
+  .q-sidebar {
+    width: 100%;
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .q-sidebar-section {
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+  .q-filter-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .q-filter-stack .filter-chip { width: auto; }
+}
+
+/* ============ Question Cards ============ */
+.question-section { display: block; }
+
+.questions-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.question-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  transition: all var(--transition);
+  cursor: pointer;
+  animation: fadeInUp 0.4s ease both;
+  display: flex;
+  flex-direction: column;
+}
+.question-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--primary-light);
+}
+.question-card.completed {
+  border-left: 4px solid var(--success);
+}
+.question-card.wrong {
+  border-left: 4px solid var(--danger);
+}
+
+.question-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  gap: 8px;
+}
+.question-number {
+  font-weight: 700;
+  color: var(--primary);
+  font-size: 0.9rem;
+}
+.question-meta {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.badge {
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.badge-source-zhang { background: #fef3c7; color: #92400e; }
+.badge-source-li { background: #dbeafe; color: #1e40af; }
+.badge-diff { background: var(--surface-alt); color: var(--text-secondary); }
+.badge-diff.easy { color: var(--success); }
+.badge-diff.medium { color: var(--accent); }
+.badge-diff.hard { color: var(--danger); }
+
+.question-body {
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  line-clamp: 3;
+  overflow: hidden;
+  word-break: break-word;
+}
+
+.question-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.question-option {
+  padding: 8px 12px;
+  background: var(--surface-alt);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  transition: all 0.25s ease;
+  border: 2px solid transparent;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.question-option:hover {
+  background: var(--primary-bg);
+  border-color: var(--primary-light);
+  transform: translateX(6px);
+  box-shadow: var(--shadow-sm);
+}
+.question-card.expanded .question-option.correct { background: #d1fae5; color: #065f46; }
+.question-card.expanded .question-option.wrong-choice { background: #fee2e2; color: #991b1b; }
+
+.question-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.answer-section {
+  display: none;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  animation: fadeIn 0.3s ease;
+}
+.question-card.expanded .answer-section { display: block; }
+
+.answer-section .solution {
+  background: var(--surface-alt);
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  margin-bottom: 10px;
+  max-height: 8em;
+  overflow-y: auto;
+}
+.answer-section .solution .math {
+  font-family: "Times New Roman", "KaTeX_Main", serif;
+  font-style: italic;
+  color: var(--primary);
+}
+
+.answer-tags {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.tag {
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  background: var(--primary-bg);
+  color: var(--primary);
+}
+
+/* ============ Animations ============ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.5s ease both;
+}
+.stagger-1 { animation-delay: 0.05s; }
+.stagger-2 { animation-delay: 0.1s; }
+.stagger-3 { animation-delay: 0.15s; }
+.stagger-4 { animation-delay: 0.2s; }
+.stagger-5 { animation-delay: 0.25s; }
+
+/* ============ Stats Banner ============ */
+.stats-banner {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 40px;
+}
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+}
+.stat-card .stat-num {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.stat-card .stat-label { font-size: 0.85rem; color: var(--text-secondary); margin-top: 4px; }
+
+/* ============ Footer ============ */
+.footer {
+  text-align: center;
+  padding: 40px 24px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ============ Toast ============ */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--text);
+  color: var(--bg);
+  padding: 12px 24px;
+  border-radius: 24px;
+  font-size: 0.9rem;
+  z-index: 1000;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ============ Back to top ============ */
+.back-top {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  width: 44px;
+  height: 44px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.3rem;
+  box-shadow: var(--shadow-lg);
+  transition: all var(--transition);
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  z-index: 50;
+}
+.back-top.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+.back-top:hover { transform: translateY(-4px); }
+
+/* ============ Responsive ============ */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2rem; }
+  .hero-stats { gap: 24px; }
+  .hero-stat .num { font-size: 1.6rem; }
+  .subjects-grid { grid-template-columns: 1fr; }
+  .question-options { grid-template-columns: 1fr; }
+  .nav-inner { padding: 0 16px; }
+  .stats-banner { grid-template-columns: repeat(2, 1fr); }
+  .nav-center .btn { padding: 4px 10px; font-size: 0.78rem; }
+}
+
+@media (max-width: 480px) {
+  .hero { padding: 48px 16px; }
+  .hero h1 { font-size: 1.6rem; }
+  .filter-bar { gap: 6px; }
+  .filter-chip { padding: 6px 14px; font-size: 0.8rem; }
+  .stats-banner { grid-template-columns: 1fr; }
+}
+
+/* ============ Math formatting ============ */
+.math-display {
+  display: block;
+  text-align: center;
+  margin: 12px 0;
+  font-size: 1.1rem;
+}
+.frac { display: inline-flex; flex-direction: column; align-items: center; vertical-align: middle; }
+.frac .num { border-bottom: 1px solid; padding: 0 4px 2px; }
+.frac .den { padding: 2px 4px 0; }
+.sqrt { display: inline-flex; align-items: center; }
+.sup { font-size: 0.75em; vertical-align: super; }
+.sub { font-size: 0.75em; vertical-align: sub; }
+.int-symbol { font-size: 1.3em; }
+.sum-symbol { font-size: 1.3em; }
+
+/* ============ Splash / Landing Page ============ */
+.splash {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0a1a;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+.splash.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.splash-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 32px;
+}
+.splash-nav-btn {
+  padding: 8px 20px;
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 24px;
+  background: rgba(255,255,255,0.06);
+  color: rgba(255,255,255,0.85);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(6px);
+  letter-spacing: 0.02em;
+}
+.splash-nav-btn:hover {
+  background: rgba(255,255,255,0.15);
+  border-color: rgba(255,255,255,0.5);
+  color: #fff;
+  box-shadow: 0 0 24px rgba(129,140,248,0.25);
+}
+.splash-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 40px;
+}
+.splash-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto 28px;
+  cursor: default;
+}
+.tree-container {
+  position: relative;
+  width: 70px;
+  height: 80px;
+}
+/* Trunk */
+.tree-trunk {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 30px;
+  background: linear-gradient(180deg, #a16207, #854d0e);
+  border-radius: 3px;
+  transition: height 0.3s ease;
+}
+/* Canopy layers */
+.tree-canopy {
+  position: absolute;
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+.tree-c1 {
+  width: 50px; height: 50px;
+  background: radial-gradient(circle, #4ade80 0%, #22c55e 60%, #16a34a 100%);
+  bottom: 22px; left: 10px;
+  animation: sway1 2.5s ease-in-out infinite;
+}
+.tree-c2 {
+  width: 42px; height: 42px;
+  background: radial-gradient(circle, #86efac 0%, #4ade80 60%, #16a34a 100%);
+  bottom: 34px; left: 4px;
+  animation: sway2 2.8s ease-in-out infinite;
+}
+.tree-c3 {
+  width: 36px; height: 36px;
+  background: radial-gradient(circle, #bbf7d0 0%, #86efac 60%, #22c55e 100%);
+  bottom: 44px; left: 17px;
+  animation: sway3 2.2s ease-in-out infinite;
+}
+.tree-sparkle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: #fef08a;
+  border-radius: 50%;
+  opacity: 0;
+  animation: sparkle 2s ease-in-out infinite;
+}
+.tree-sparkle:nth-child(5) { top: 8px; left: 20px; animation-delay: 0s; }
+.tree-sparkle:nth-child(6) { top: 4px; left: 35px; animation-delay: 0.5s; }
+.tree-sparkle:nth-child(7) { top: 12px; left: 42px; animation-delay: 1s; }
+.tree-sparkle:nth-child(8) { top: 6px; left: 10px; animation-delay: 1.5s; }
+
+@keyframes sway1 {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(2px) rotate(1deg); }
+  75% { transform: translateX(-2px) rotate(-1deg); }
+}
+@keyframes sway2 {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  30% { transform: translateX(-1.5px) rotate(-0.8deg); }
+  70% { transform: translateX(1.5px) rotate(0.8deg); }
+}
+@keyframes sway3 {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(2.5px) rotate(1.2deg); }
+  80% { transform: translateX(-2.5px) rotate(-1.2deg); }
+}
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+/* Hover interaction - tree grows */
+.splash-icon:hover .tree-trunk {
+  height: 36px;
+}
+.splash-icon:hover .tree-c1 {
+  width: 56px; height: 56px;
+  bottom: 26px;
+}
+.splash-icon:hover .tree-c2 {
+  width: 48px; height: 48px;
+  bottom: 38px;
+}
+.splash-icon:hover .tree-c3 {
+  width: 42px; height: 42px;
+  bottom: 48px;
+}
+.splash-title {
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #818cf8, #c084fc, #f472b6, #818cf8);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flowGradient 4s ease-in-out infinite;
+}
+@keyframes flowGradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+.splash-title .accent {
+  background: linear-gradient(90deg, #f472b6, #e879f9, #818cf8, #f472b6);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: flowAccent 3.5s ease-in-out infinite;
+}
+@keyframes flowAccent {
+  0% { background-position: 100% 50%; }
+  50% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+.splash-subtitle {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 40px;
+  font-weight: 400;
+}
+.splash-slogan {
+  font-size: 1.1rem;
+  color: rgba(255,255,255,0.7);
+  margin-bottom: 48px;
+  letter-spacing: 0.04em;
+  font-style: italic;
+  line-height: 1.8;
+}
+.splash-slogan .line {
+  display: block;
+}
+.splash-start-btn {
+  display: inline-block;
+  padding: 16px 56px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: inherit;
+  color: #fff;
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  border: none;
+  border-radius: 32px;
+  cursor: pointer;
+  letter-spacing: 0.04em;
+  transition: all 0.35s ease;
+  box-shadow: 0 4px 24px rgba(99,102,241,0.35);
+  position: relative;
+  overflow: hidden;
+}
+.splash-start-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #7c3aed, #a855f7);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.splash-start-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 36px rgba(129,140,248,0.5);
+}
+.splash-start-btn:hover::after { opacity: 1; }
+.splash-start-btn span { position: relative; z-index: 1; }
+.splash-start-btn .arrow { margin-left: 8px; transition: transform 0.3s ease; display: inline-block; }
+.splash-start-btn:hover .arrow { transform: translateX(4px); }
+
+/* Main app wrapper - hidden until splash dismissed */
+#app { display: none; }
+#app.visible { display: block; }
+
+/* ============ Stats Modal ============ */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.show {
+  opacity: 1;
+  visibility: visible;
+}
+.modal {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 32px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--border);
+  transform: translateY(20px);
+  transition: transform 0.3s ease;
+}
+.modal-overlay.show .modal {
+  transform: translateY(0);
+}
+.modal h3 {
+  font-size: 1.3rem;
+  margin-bottom: 24px;
+  text-align: center;
+}
+.modal-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.modal-stat {
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+}
+.modal-stat .num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.modal-stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+.modal-close {
+  display: block;
+  margin: 0 auto;
+  padding: 10px 32px;
+  border: none;
+  border-radius: 20px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 0.9rem;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all var(--transition);
+}
+.modal-close:hover {
+  background: var(--primary-light);
+}
+
+/* ============ Bookmark Star ============ */
+.btn-bookmark {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px 8px;
+  transition: transform 0.2s ease;
+  color: var(--text-muted);
+}
+.btn-bookmark:hover { transform: scale(1.3); }
+.btn-bookmark.active { color: #f59e0b; }
+
+/* ============ Knowledge Graph ============ */
+.kg-wrapper {
+  position: relative;
+  width: 100%;
+  height: 480px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-alt);
+  margin-bottom: 16px;
+}
+.kg-wrapper canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============ Embedded Knowledge Graph ============ */
+.kg-embed-wrap {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface-alt);
+  cursor: grab;
+  margin-bottom: 8px;
+}
+.kg-embed-wrap:active { cursor: grabbing; }
+.kg-embed-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.kg-embed-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.kg-tooltip {
+  position: absolute;
+  padding: 6px 12px;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -130%);
+  transition: opacity 0.15s ease;
+  white-space: nowrap;
+  z-index: 10;
+}
+.kg-tooltip.show { opacity: 1; }
+.kg-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.kg-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.kg-legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ============ Proficiency Bars ============ */
+.prof-list {
+  display: grid;
+  gap: 10px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.prof-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--surface-alt);
+  border-radius: var(--radius-sm);
+}
+.prof-tag {
+  min-width: 80px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.prof-bar-wrap {
+  flex: 1;
+  height: 20px;
+  background: var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.prof-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.6s ease;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 8px;
+  font-size: 0.7rem;
+  color: #fff;
+  font-weight: 600;
+  min-width: 36px;
+}
+.prof-bar-fill.low { background: #ef4444; }
+.prof-bar-fill.mid { background: #f59e0b; }
+.prof-bar-fill.high { background: #10b981; }
+
+/* ============ Wider Modal for Graph ============ */
+.modal.wide {
+  max-width: 800px;
+}
+
+@media (max-width: 768px) {
+  .splash-title { font-size: 2rem; }
+  .splash-nav { padding: 14px 16px; gap: 10px; }
+  .splash-nav-btn { padding: 6px 14px; font-size: 0.8rem; }
+  .splash-start-btn { padding: 14px 40px; font-size: 1rem; }
+  .splash-slogan { font-size: 0.95rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ Splash / Landing Page ============ -->
+<div class="splash" id="splash">
+  <canvas class="splash-canvas" id="splashCanvas"></canvas>
+  <div class="splash-nav">
+    <button class="splash-nav-btn" onclick="showToast('登录功能开发中')">登录</button>
+    <button class="splash-nav-btn" id="splashThemeBtn" onclick="toggleSplashTheme()">🌙</button>
+  </div>
+  <div class="splash-content">
+    <div class="splash-icon">
+      <div class="tree-container">
+        <div class="tree-canopy tree-c1"></div>
+        <div class="tree-canopy tree-c2"></div>
+        <div class="tree-canopy tree-c3"></div>
+        <div class="tree-sparkle"></div>
+        <div class="tree-sparkle"></div>
+        <div class="tree-sparkle"></div>
+        <div class="tree-sparkle"></div>
+        <div class="tree-trunk"></div>
+      </div>
+    </div>
+    <h1 class="splash-title">研究生<span class="accent">养成记</span></h1>
+    <p class="splash-slogan">
+      <span class="line">功不唐捐，玉汝于成</span>
+    </p>
+    <p class="splash-subtitle" style="font-style:italic; letter-spacing:0.05em; margin-bottom:36px; margin-top:-8px;">Something for everything</p>
+    <button class="splash-start-btn" onclick="enterApp()">
+      <span>开始使用 <span class="arrow">→</span></span>
+    </button>
+  </div>
+</div>
+
+<!-- Toast (global, outside #app) -->
+<div class="toast" id="toast"></div>
+
+<!-- ============ Main App ============ -->
+<div id="app" style="display:none">
+
+<!-- ============ Nav ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="scrollToTop()">
+      <span class="icon">🌱</span> 研究生养成记
+    </a>
+    <div class="nav-center">
+      <button class="btn btn-ghost" onclick="goHome()">🏠 首页</button>
+      <button class="btn btn-ghost" onclick="filterWrongQuestions()">📝 错题本</button>
+      <button class="btn btn-ghost" onclick="filterBookmarkedQuestions()">⭐ 收藏</button>
+      <button class="btn btn-ghost" onclick="showKnowledgeGraph()">🗺️ 知识图谱</button>
+    </div>
+    <div class="nav-actions">
+      <div class="nav-search" id="navSearchWrap" style="display:none">
+        <input type="text" class="nav-search-input" id="navSearchInput" placeholder="搜索题目...">
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="resetProgress()" title="重置进度">↺ 重置</button>
+      <button class="btn btn-icon btn-ghost" onclick="toggleTheme()" id="themeBtn" title="切换主题">🌙</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ Front Page: Stats Panel + 4 Cards ============ -->
+<div id="frontPage">
+
+<div class="container" style="padding-top:32px">
+
+  <!-- Stats Dashboard Panel -->
+  <div class="stats-panel animate-in" id="statsPanel">
+    <div class="stats-panel-header">📊 学习数据</div>
+    <div class="stats-panel-grid">
+      <div class="sp-item sp-anim"><div class="sp-num" id="spTotal">0</div><div class="sp-label">总题量</div></div>
+      <div class="sp-item sp-anim"><div class="sp-num" id="spDone">0</div><div class="sp-label">已完成</div></div>
+      <div class="sp-item sp-anim"><div class="sp-num" id="spPct">0%</div><div class="sp-label">完成率</div></div>
+      <div class="sp-item sp-anim"><div class="sp-num" id="spStreak">0天</div><div class="sp-label">🔥 连续打卡</div></div>
+      <div class="sp-item sp-anim"><div class="sp-num" id="spWrong">0</div><div class="sp-label">错题</div></div>
+      <div class="sp-item sp-anim"><div class="sp-num" id="spBookmark">0</div><div class="sp-label">收藏</div></div>
+      <div class="sp-item sp-anim"><div class="sp-num" id="spAcc">0%</div><div class="sp-label">正确率</div></div>
+      <div class="sp-item sp-anim">
+        <div class="sp-subject-tags">
+          <span class="sp-tag sp-tag-gs">高数</span>
+          <span class="sp-tag sp-tag-xd">线代</span>
+          <span class="sp-tag sp-tag-gl">概率</span>
+        </div>
+        <div class="sp-label">科目</div>
+      </div>
+    </div>
+
+    <!-- Study Calendar -->
+    <div class="study-calendar" style="margin-top:16px">
+      <div class="sc-header">
+        <span class="sc-title">📅 学习日历</span>
+        <span class="sc-month" id="scMonth"></span>
+        <span class="sc-count" id="spStudyDays">0天</span>
+      </div>
+      <div class="sc-weekdays">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+      <div class="sc-days" id="scDaysGrid"></div>
+    </div>
+
+    <div style="text-align:center;margin-top:14px">
+      <button class="btn btn-ghost btn-sm" onclick="navigateTo('stats')" style="font-size:0.8rem">📊 查看详细数据 →</button>
+    </div>
+  </div>
+
+  <!-- 4 Discipline Cards -->
+  <div class="discipline-grid animate-in" id="disciplineGrid">
+    <div class="discipline-card stagger-1" onclick="navigateTo('math')">
+      <div class="discipline-icon" style="background:linear-gradient(135deg,#4f46e5,#818cf8)">📐</div>
+      <h3>数学</h3>
+      <p class="discipline-subtitle">高等数学 · 线性代数 · 概率统计</p>
+      <div class="discipline-badge" id="mathBadge">0题</div>
+    </div>
+    <div class="discipline-card stagger-2" onclick="navigateTo('english')">
+      <div class="discipline-icon" style="background:linear-gradient(135deg,#0891b2,#22d3ee)">📖</div>
+      <h3>英语</h3>
+      <p class="discipline-subtitle">词汇 · 阅读 · 翻译 · 写作</p>
+      <div class="discipline-badge soon">即将上线</div>
+    </div>
+    <div class="discipline-card stagger-3" onclick="navigateTo('politics')">
+      <div class="discipline-icon" style="background:linear-gradient(135deg,#dc2626,#f87171)">📋</div>
+      <h3>政治</h3>
+      <p class="discipline-subtitle">马原 · 史纲 · 思修 · 时政</p>
+      <div class="discipline-badge soon">即将上线</div>
+    </div>
+    <div class="discipline-card stagger-4" onclick="navigateTo('prof')">
+      <div class="discipline-icon" style="background:linear-gradient(135deg,#7c3aed,#a78bfa)">🎓</div>
+      <h3>专业课</h3>
+      <p class="discipline-subtitle">核心考点 · 历年真题 · 模拟冲刺</p>
+      <div class="discipline-badge soon">即将上线</div>
+    </div>
+  </div>
+</div><!-- /.container -->
+</div><!-- /#frontPage -->
+
+<!-- ============ Math Sub-page ============ -->
+<div id="mathPage" class="page-hidden">
+  <div class="container">
+    <button class="btn-back" onclick="goBackToFront()">← 返回</button>
+    <div class="section-header"><h2>📐 数学</h2><p>选择科目开始刷题</p></div>
+    <div class="subjects-grid animate-in">
+      <div class="subject-card stagger-1" onclick="selectSubject('gaoshu')">
+        <div class="subject-icon icon-gaoshu">📐</div>
+        <h3>高等数学</h3>
+        <p class="subject-subtitle">极限 · 导数 · 积分 · 级数 · 微分方程</p>
+        <ul class="chapter-list">
+          <li>极限与连续</li><li>导数与微分</li><li>中值定理与泰勒</li>
+          <li>不定积分</li><li>定积分与反常积分</li><li>多元函数微分</li>
+          <li>重积分</li><li>微分方程</li><li>无穷级数</li>
+        </ul>
+        <div class="subject-progress">
+          <span id="gaoshuProgress">0 题已完成</span>
+          <div class="progress-bar"><div class="fill" id="gaoshuBar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="subject-card stagger-2" onclick="selectSubject('xiandai')">
+        <div class="subject-icon icon-xiandai">📊</div>
+        <h3>线性代数</h3>
+        <p class="subject-subtitle">行列式 · 矩阵 · 向量 · 方程组 · 特征值</p>
+        <ul class="chapter-list">
+          <li>行列式</li><li>矩阵</li><li>向量组</li>
+          <li>线性方程组</li><li>特征值与特征向量</li><li>二次型</li>
+        </ul>
+        <div class="subject-progress">
+          <span id="xiandaiProgress">0 题已完成</span>
+          <div class="progress-bar"><div class="fill" id="xiandaiBar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div class="subject-card stagger-3" onclick="selectSubject('gailv')">
+        <div class="subject-icon icon-gailv">🎲</div>
+        <h3>概率论与数理统计</h3>
+        <p class="subject-subtitle">概率 · 分布 · 期望 · 大数定律 · 统计推断</p>
+        <ul class="chapter-list">
+          <li>随机事件与概率</li><li>一维随机变量</li><li>多维随机变量</li>
+          <li>数字特征</li><li>大数定律</li><li>数理统计</li>
+        </ul>
+        <div class="subject-progress">
+          <span id="gailvProgress">0 题已完成</span>
+          <div class="progress-bar"><div class="fill" id="gailvBar" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ English Page ============ -->
+<div id="englishPage" class="page-hidden"><div class="container" style="text-align:center;padding:60px 20px">
+  <button class="btn-back" onclick="goBackToFront()" style="position:absolute;top:16px;left:16px">← 返回</button>
+  <div style="font-size:4rem;margin-top:40px;margin-bottom:16px">📖</div>
+  <h2>英语</h2><p style="color:var(--text-secondary);margin-bottom:24px">词汇 · 阅读 · 翻译 · 写作</p>
+  <div class="badge soon" style="font-size:1rem;padding:6px 20px">🚀 即将上线，敬请期待</div>
+</div></div>
+
+<!-- ============ Politics Page ============ -->
+<div id="politicsPage" class="page-hidden"><div class="container" style="text-align:center;padding:60px 20px">
+  <button class="btn-back" onclick="goBackToFront()" style="position:absolute;top:16px;left:16px">← 返回</button>
+  <div style="font-size:4rem;margin-top:40px;margin-bottom:16px">📋</div>
+  <h2>政治</h2><p style="color:var(--text-secondary);margin-bottom:24px">马原 · 史纲 · 思修 · 时政</p>
+  <div class="badge soon" style="font-size:1rem;padding:6px 20px">🚀 即将上线，敬请期待</div>
+</div></div>
+
+<!-- ============ Professional Page ============ -->
+<div id="profPage" class="page-hidden"><div class="container" style="text-align:center;padding:60px 20px">
+  <button class="btn-back" onclick="goBackToFront()" style="position:absolute;top:16px;left:16px">← 返回</button>
+  <div style="font-size:4rem;margin-top:40px;margin-bottom:16px">🎓</div>
+  <h2>专业课</h2><p style="color:var(--text-secondary);margin-bottom:24px">核心考点 · 历年真题 · 模拟冲刺</p>
+  <div class="badge soon" style="font-size:1rem;padding:6px 20px">🚀 即将上线，敬请期待</div>
+</div></div>
+
+<!-- ============ Stats Detail Page ============ -->
+<div id="statsPage" class="page-hidden">
+  <div class="container">
+    <button class="btn-back" onclick="goBackToFront()">← 返回</button>
+    <div class="section-header" style="margin-bottom:24px">
+      <h2>📊 学习数据中心</h2>
+      <p>全面追踪你的备考进度</p>
+    </div>
+
+    <!-- Stats Grid -->
+    <div class="stats-banner animate-in" style="margin-bottom:20px">
+      <div class="stat-card"><div class="stat-num" id="stTotal">0</div><div class="stat-label">总题量</div></div>
+      <div class="stat-card"><div class="stat-num" id="stDone">0</div><div class="stat-label">已完成</div></div>
+      <div class="stat-card"><div class="stat-num" id="stPct">0%</div><div class="stat-label">完成率</div></div>
+      <div class="stat-card"><div class="stat-num" id="stStreak">0天</div><div class="stat-label">🔥 连续打卡</div></div>
+      <div class="stat-card"><div class="stat-num" id="stWrong">0</div><div class="stat-label">错题数量</div></div>
+      <div class="stat-card"><div class="stat-num" id="stBookmark">0</div><div class="stat-label">收藏题目</div></div>
+      <div class="stat-card"><div class="stat-num" id="stAcc">0%</div><div class="stat-label">正确率</div></div>
+      <div class="stat-card"><div class="stat-num" id="stGaoshu">0</div><div class="stat-label">高等数学</div></div>
+      <div class="stat-card"><div class="stat-num" id="stXiandai">0</div><div class="stat-label">线性代数</div></div>
+      <div class="stat-card"><div class="stat-num" id="stGailv">0</div><div class="stat-label">概率统计</div></div>
+    </div>
+
+    <!-- Ginkgo Tree -->
+    <div class="stats-panel" style="margin-bottom:20px;text-align:center;overflow:visible">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <span style="font-size:0.9rem;font-weight:600;color:var(--text-secondary)">🌳 银杏之树</span>
+        <span style="font-size:0.8rem;color:var(--text-muted)" id="stTreeDays">累计 0 天</span>
+      </div>
+      <button class="btn-water" id="btnWater" onclick="waterTree()">
+        <span class="water-icon">🪣</span>
+        <span id="waterBtnText">浇水打卡</span>
+      </button>
+      <div class="ginkgo-scene" id="ginkgoScene">
+        <div class="ginkgo-ground"></div>
+        <div class="ginkgo-trunk" id="ginkgoTrunk">
+          <div class="ginkgo-branch gb-left"></div>
+          <div class="ginkgo-branch gb-right"></div>
+        </div>
+        <div class="ginkgo-canopy" id="ginkgoCanopy">
+          <div class="ginkgo-leaf gl-l1"></div><div class="ginkgo-leaf gl-l2"></div>
+          <div class="ginkgo-leaf gl-l3"></div><div class="ginkgo-leaf gl-l4"></div>
+          <div class="ginkgo-leaf gl-l5"></div><div class="ginkgo-leaf gl-l6"></div>
+          <div class="ginkgo-leaf gl-l7"></div><div class="ginkgo-leaf gl-l8"></div>
+          <div class="ginkgo-leaf gl-r1"></div><div class="ginkgo-leaf gl-r2"></div>
+          <div class="ginkgo-leaf gl-r3"></div><div class="ginkgo-leaf gl-r4"></div>
+          <div class="ginkgo-leaf gl-r5"></div><div class="ginkgo-leaf gl-r6"></div>
+          <div class="ginkgo-leaf gl-r7"></div><div class="ginkgo-leaf gl-r8"></div>
+          <div class="ginkgo-leaf gl-top1"></div><div class="ginkgo-leaf gl-top2"></div>
+          <div class="ginkgo-leaf gl-top3"></div><div class="ginkgo-leaf gl-top4"></div>
+          <div class="ginkgo-leaf gl-top5"></div><div class="ginkgo-leaf gl-top6"></div>
+        </div>
+        <div class="water-drops" id="waterDrops"></div>
+      </div>
+      <div style="font-size:0.75rem;color:var(--text-muted);margin-top:8px" id="stWaterMsg">移动鼠标和小树互动 ~</div>
+    </div>
+
+    <!-- Study Calendar (detail) -->
+    <div class="stats-panel" style="margin-bottom:20px">
+      <div class="sc-header" style="margin-bottom:8px">
+        <span class="sc-title">📅 学习日历</span>
+        <span class="sc-month" id="stCalMonth"></span>
+        <span class="sc-count" id="stStudyDays">0天</span>
+      </div>
+      <div class="sc-weekdays">
+        <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+      </div>
+      <div class="sc-days" id="stCalDays"></div>
+    </div>
+
+    <!-- Interactive Knowledge Graph -->
+    <div class="stats-panel" style="margin-bottom:20px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:0.9rem;font-weight:600;color:var(--text-secondary)">🗺️ 知识图谱</span>
+        <span style="font-size:0.72rem;color:var(--text-muted)">拖拽节点 · 悬停查看关联</span>
+      </div>
+      <div class="kg-embed-wrap" id="kgEmbedWrap">
+        <canvas id="kgEmbedCanvas"></canvas>
+      </div>
+      <div class="kg-embed-legend">
+        <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#10b981"></span> 熟练</span>
+        <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#f59e0b"></span> 掌握</span>
+        <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#ef4444"></span> 薄弱</span>
+        <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#94a3b8"></span> 未练</span>
+      </div>
+    </div>
+    <!-- Proficiency Bars -->
+    <div class="stats-panel" style="margin-bottom:20px">
+      <span style="font-size:0.9rem;font-weight:600;color:var(--text-secondary);display:block;margin-bottom:10px">📊 知识点熟练度</span>
+      <div class="prof-list" id="stProfList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Question Page ============ -->
+<div id="questionPage">
+  <div class="container">
+  <div class="q-layout">
+
+  <!-- Left Sidebar: Filters + Mode -->
+  <div class="q-sidebar">
+    <button class="btn-back" onclick="showSubjects()">← 返回</button>
+
+    <div class="q-sidebar-section">
+      <div class="q-sidebar-label">模式</div>
+      <div class="mode-toggle" style="flex-direction:column">
+        <button class="mode-btn active" data-mode="list" onclick="switchMode('list', this)">📋 列表</button>
+        <button class="mode-btn" data-mode="single" onclick="switchMode('single', this)">📝 单题</button>
+      </div>
+    </div>
+
+    <div class="q-sidebar-section">
+      <div class="q-sidebar-label">章节</div>
+      <div class="q-filter-stack" id="chapterFilter"></div>
+    </div>
+
+    <div class="q-sidebar-section">
+      <div class="q-sidebar-label">难度</div>
+      <div class="q-filter-stack" id="diffFilter"></div>
+    </div>
+
+    <div class="q-sidebar-section">
+      <div class="q-sidebar-label">状态</div>
+      <div class="q-filter-stack" id="statusFilter"></div>
+    </div>
+
+    <div class="q-sidebar-section">
+      <div class="q-sidebar-label">题目</div>
+      <span style="font-size:0.8rem;color:var(--text-muted)" id="questionSectionSubtitle"></span>
+    </div>
+  </div>
+
+  <!-- Right Main: Questions -->
+  <div class="q-main">
+    <div class="question-section visible" id="questionSection">
+
+    <div class="questions-grid" id="questionsGrid"></div>
+
+    <!-- Single Question Mode -->
+    <div class="single-q-container" id="singleQContainer" style="display:none">
+      <div class="single-q-nav">
+        <button class="btn btn-ghost" onclick="prevQuestion()">◀ 上一题</button>
+        <span id="singleQProgress" style="font-size:0.9rem;color:var(--text-secondary)"></span>
+        <button class="btn btn-ghost" onclick="nextQuestion()">下一题 ▶</button>
+      </div>
+      <div id="singleQCard"></div>
+      <div class="single-q-nav" style="margin-top:20px">
+        <button class="btn btn-ghost" onclick="prevQuestion()">◀ 上一题</button>
+        <span style="font-size:0.85rem;color:var(--text-muted)">键盘 ← → 切换题目</span>
+        <button class="btn btn-ghost" onclick="nextQuestion()">下一题 ▶</button>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:24px; color:var(--text-muted)" id="emptyState"></div>
+    </div>
+  </div>
+
+  </div><!-- /.q-layout -->
+  </div><!-- /.container -->
+</div><!-- /#questionPage -->
+
+<!-- ============ Footer ============ -->
+<footer class="footer">
+  考研数学题海训练 · 分章节系统练习 · 仅供学习参考
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" onclick="scrollToTop()">↑</button>
+
+</div><!-- /#app -->
+
+<script src="new-questions-data.js"></script>
+<script>
+// ============ DATA: 考研数学题库 ============
+const questionData = {
+  gaoshu: {
+    name: '高等数学',
+    chapters: [
+      {
+        id: 'gs-limit',
+        name: '极限与连续',
+        questions: [
+          { id:'gs-001', source:'zhang', diff:'easy',
+            q:'求极限：<span class="math">lim<sub>x→0</sub> (sin x − x) / x<sup>3</sup></span>',
+            options:['A. −1/6', 'B. −1/3', 'C. 1/6', 'D. 1/3'],
+            answer:0, solution:'由泰勒展开 sin x = x − x³/6 + o(x³)，代入得 (sin x − x)/x³ = −1/6 + o(1)，极限为 −1/6。', tags:['泰勒展开','等价无穷小'] },
+          { id:'gs-002', source:'zhang', diff:'easy',
+            q:'求极限：<span class="math">lim<sub>x→0</sub> (1 − cos x) / x<sup>2</sup></span>',
+            options:['A. 0', 'B. 1/2', 'C. 1', 'D. 2'],
+            answer:1, solution:'1 − cos x = 2sin²(x/2) ~ 2·(x/2)² = x²/2，所以极限为 1/2。', tags:['等价无穷小','三角恒等式'] },
+          { id:'gs-003', source:'zhang', diff:'medium',
+            q:'求极限：<span class="math">lim<sub>x→0</sub> (e<sup>x</sup> − 1 − x) / x<sup>2</sup></span>',
+            options:['A. 0', 'B. 1/2', 'C. 1', 'D. 2'],
+            answer:1, solution:'eˣ = 1 + x + x²/2 + o(x²)，代入得 (eˣ−1−x)/x² = 1/2。', tags:['泰勒展开'] },
+          { id:'gs-004', source:'li', diff:'easy',
+            q:'已知 <span class="math">lim<sub>x→0</sub> f(x)/x = 2</span>，求 <span class="math">f(0)</span> 的值。',
+            options:['A. 0', 'B. 1', 'C. 2', 'D. 无法确定'],
+            answer:0, solution:'极限存在且 f(x)/x → 2，说明 x→0 时 f(x) ~ 2x → 0，由连续性得 f(0)=0。', tags:['极限定义','连续性'] },
+          { id:'gs-005', source:'li', diff:'medium',
+            q:'求极限：<span class="math">lim<sub>x→∞</sub> (1 + 1/x)<sup>x</sup></span>',
+            options:['A. 0', 'B. 1', 'C. e', 'D. ∞'],
+            answer:2, solution:'这是重要极限，lim(1+1/x)ˣ = e。', tags:['重要极限','e的定义'] },
+          { id:'gs-006', source:'zhang', diff:'medium',
+            q:'求极限：<span class="math">lim<sub>x→0</sub> (tan x − sin x) / x<sup>3</sup></span>',
+            options:['A. 1/6', 'B. 1/3', 'C. 1/2', 'D. 2/3'],
+            answer:2, solution:'tan x − sin x = sin x(1/cos x − 1) = sin x·(1−cos x)/cos x ~ x·x²/2 / 1 = x³/2，所以极限为 1/2。', tags:['三角恒等式','等价无穷小'] },
+          { id:'gs-007', source:'li', diff:'medium',
+            q:'讨论 <span class="math">f(x) = |x|/x</span> 在 <span class="math">x=0</span> 处的极限是否存在。',
+            options:['A. 存在，极限为0', 'B. 存在，极限为1', 'C. 存在，极限为−1', 'D. 不存在'],
+            answer:3, solution:'x→0⁺时 f(x)=1，x→0⁻时 f(x)=−1，左右极限不等，故极限不存在。', tags:['左右极限','间断点'] },
+          { id:'gs-008', source:'zhang', diff:'hard',
+            q:'设 <span class="math">f(x)</span> 在 <span class="math">x=0</span> 处可导，<span class="math">f(0)=0</span>，求 <span class="math">lim<sub>x→0</sub> f(x)/x</span>。',
+            options:['A. 0', 'B. f\'(0)', 'C. ∞', 'D. 不确定'],
+            answer:1, solution:'由导数定义：f\'(0)=lim(f(x)−f(0))/(x−0)=lim f(x)/x。', tags:['导数定义'] },
+        ]
+      },
+      {
+        id: 'gs-derivative',
+        name: '导数与微分',
+        questions: [
+          { id:'gs-101', source:'zhang', diff:'easy',
+            q:'求 <span class="math">y = x<sup>3</sup> + 2x<sup>2</sup> − 5x + 1</span> 的导数。',
+            options:['A. 3x² + 4x − 5', 'B. 3x² + 2x − 5', 'C. x³ + 2x − 5', 'D. 3x² + 4x'],
+            answer:0, solution:'逐项求导：(x³)\'=3x²，(2x²)\'=4x，(−5x)\'=−5，(1)\'=0。', tags:['基本求导'] },
+          { id:'gs-102', source:'li', diff:'easy',
+            q:'求 <span class="math">y = ln(sin x)</span> 的导数。',
+            options:['A. tan x', 'B. cot x', 'C. sec x', 'D. csc x'],
+            answer:1, solution:'y\' = cos x/sin x = cot x。', tags:['复合函数求导','链式法则'] },
+          { id:'gs-103', source:'zhang', diff:'medium',
+            q:'设 <span class="math">y = x<sup>x</sup> (x>0)</span>，求 <span class="math">dy/dx</span>。',
+            options:['A. xˣ(1+ln x)', 'B. xˣln x', 'C. xˣ/ln x', 'D. x·xˣ⁻¹'],
+            answer:0, solution:'取对数：ln y = x ln x，求导：y\'/y = ln x + 1，故 y\' = xˣ(1+ln x)。', tags:['对数求导法','幂指函数'] },
+          { id:'gs-104', source:'li', diff:'medium',
+            q:'曲线 <span class="math">y = x<sup>3</sup> − 3x</span> 在点 <span class="math">(1,−2)</span> 处的切线方程是？',
+            options:['A. y = −2', 'B. y = 3x − 5', 'C. y = −3x + 1', 'D. y = 0'],
+            answer:0, solution:'y\'=3x²−3，x=1时y\'=0，切线为水平线 y=−2。', tags:['切线方程','导数几何意义'] },
+          { id:'gs-105', source:'zhang', diff:'medium',
+            q:'求 <span class="math">y = arctan(x)</span> 在 <span class="math">x=1</span> 处的微分 <span class="math">dy</span>。',
+            options:['A. dx/2', 'B. dx', 'C. 2dx', 'D. dx/√2'],
+            answer:0, solution:'dy = y\'dx = 1/(1+x²)·dx，x=1时dy = dx/2。', tags:['微分','反三角函数'] },
+          { id:'gs-106', source:'zhang', diff:'hard',
+            q:'设 <span class="math">f(x) = |x² − 1|</span>，求 <span class="math">f\'(0)</span> 和 <span class="math">f\'(2)</span>。',
+            options:['A. 0, 4', 'B. −2, 4', 'C. 2, −4', 'D. 0, −4'],
+            answer:0, solution:'x∈(−1,1)时|x²−1|=1−x²，f\'(0)=0；x>1时f(x)=x²−1，f\'(2)=4。', tags:['绝对值函数','分段求导'] },
+          { id:'gs-107', source:'li', diff:'hard',
+            q:'设函数 <span class="math">y = f(x)</span> 由方程 <span class="math">e<sup>y</sup> + xy = e</span> 确定，求 <span class="math">y\'(0)</span>。',
+            options:['A. −1/e', 'B. −e', 'C. 1/e', 'D. e'],
+            answer:0, solution:'隐函数求导：eʸy\'+y+xy\'=0，x=0时eʸ=e，y=1，代入得：e·y\'+1+0=0，y\'=−1/e。', tags:['隐函数求导'] },
+          { id:'gs-108', source:'zhang', diff:'easy',
+            q:'求 <span class="math">y = (x²+1)·sin x</span> 的导数。',
+            options:['A. 2x·sin x + (x²+1)·cos x', 'B. 2x·cos x + sin x', 'C. 2x·sin x − (x²+1)·cos x', 'D. (x²+1)·cos x'],
+            answer:0, solution:'乘积法则：(uv)\'=u\'v+uv\'，u=x²+1,u\'=2x; v=sin x,v\'=cos x。代入得 2x·sin x+(x²+1)·cos x。', tags:['乘积法则','求导'] },
+        ]
+      },
+      {
+        id: 'gs-mean',
+        name: '中值定理与泰勒公式',
+        questions: [
+          { id:'gs-201', source:'zhang', diff:'medium',
+            q:'验证 <span class="math">f(x) = x³ − 3x</span> 在 <span class="math">[0,2]</span> 上是否满足拉格朗日中值定理条件。',
+            options:['A. 不满足', 'B. 满足，ξ=2/√3', 'C. 满足，ξ=2√3/3', 'D. 满足，ξ=√3'],
+            answer:2, solution:'f在[0,2]连续，(0,2)可导。f(2)=2，f(0)=0，f\'(ξ)=3ξ²−3=1，得ξ²=4/3，ξ=2√3/3。', tags:['拉格朗日中值定理'] },
+          { id:'gs-202', source:'li', diff:'medium',
+            q:'写出 <span class="math">e<sup>x</sup></span> 在 <span class="math">x=0</span> 处的4阶泰勒展开式。',
+            options:['A. 1+x+x²/2+x³/6+x⁴/24', 'B. 1+x+x²+x³+x⁴', 'C. x+x²/2+x³/6+x⁴/24', 'D. 1+x+x²/2+x³/3+x⁴/4'],
+            answer:0, solution:'eˣ的泰勒展开：eˣ=1+x+x²/2!+x³/3!+x⁴/4!+...', tags:['泰勒公式','麦克劳林展开'] },
+          { id:'gs-203', source:'zhang', diff:'hard',
+            q:'利用泰勒公式求 <span class="math">lim<sub>x→0</sub> (cos x − e<sup>−x²/2</sup>) / x<sup>4</sup></span>。',
+            options:['A. −1/12', 'B. −1/24', 'C. 1/12', 'D. 1/24'],
+            answer:0, solution:'cos x=1−x²/2+x⁴/24+o(x⁴)，e^(−x²/2)=1−x²/2+x⁴/8+o(x⁴)，差值为(1/24−1/8)x⁴=−x⁴/12，极限为−1/12。', tags:['泰勒展开','极限计算'] },
+          { id:'gs-204', source:'li', diff:'medium',
+            q:'若 <span class="math">f(x)</span> 在 <span class="math">[a,b]</span> 上连续，<span class="math">(a,b)</span> 内可导，且 <span class="math">f(a)=f(b)</span>，则？',
+            options:['A. 存在ξ使f\'(ξ)>0', 'B. 存在ξ使f\'(ξ)=0', 'C. 对所有x有f\'(x)=0', 'D. f是常数'],
+            answer:1, solution:'这是罗尔定理的结论。', tags:['罗尔定理'] },
+          { id:'gs-205', source:'zhang', diff:'hard',
+            q:'证明：当 <span class="math">x > 0</span> 时，<span class="math">x/(1+x) < ln(1+x) < x</span>。',
+            options:['A. 利用拉格朗日中值定理', 'B. 利用柯西中值定理', 'C. 利用泰勒公式', 'D. 以上都可以'],
+            answer:0, solution:'令f(t)=ln(1+t)，在[0,x]上用拉格朗日定理：ln(1+x)−0=x/(1+ξ)，0<ξ<x，故x/(1+x)<ln(1+x)<x。', tags:['拉格朗日中值定理','不等式证明'] },
+        ]
+      },
+      {
+        id: 'gs-integral',
+        name: '不定积分',
+        questions: [
+          { id:'gs-301', source:'zhang', diff:'easy',
+            q:'求 ∫ x² dx。',
+            options:['A. x³/3 + C', 'B. 2x + C', 'C. x³ + C', 'D. x²/2 + C'],
+            answer:0, solution:'∫xⁿdx = xⁿ⁺¹/(n+1) + C，n=2时得x³/3 + C。', tags:['幂函数积分'] },
+          { id:'gs-302', source:'li', diff:'easy',
+            q:'求 ∫ sin(2x) dx。',
+            options:['A. cos(2x)/2 + C', 'B. −cos(2x)/2 + C', 'C. −cos(2x) + C', 'D. 2cos(2x) + C'],
+            answer:1, solution:'∫sin(ax)dx = −cos(ax)/a + C。', tags:['三角函数积分'] },
+          { id:'gs-303', source:'zhang', diff:'medium',
+            q:'求 ∫ x·eˣ dx。',
+            options:['A. xeˣ−eˣ+C', 'B. xeˣ+eˣ+C', 'C. eˣ(x−1)+C', 'D. A和C都对'],
+            answer:3, solution:'分部积分：∫xeˣdx=xeˣ−∫eˣdx=xeˣ−eˣ+C=eˣ(x−1)+C。', tags:['分部积分'] },
+          { id:'gs-304', source:'li', diff:'medium',
+            q:'求 ∫ dx/(x² − 1)。',
+            options:['A. ln|x−1|+C', 'B. (1/2)ln|(x−1)/(x+1)|+C', 'C. arctan x+C', 'D. ln|x²−1|+C'],
+            answer:1, solution:'分解：1/(x²−1)=1/2[1/(x−1)−1/(x+1)]，积分得(1/2)ln|(x−1)/(x+1)|+C。', tags:['有理函数积分','部分分式'] },
+          { id:'gs-305', source:'zhang', diff:'medium',
+            q:'求 ∫ ln x dx。',
+            options:['A. ln x + C', 'B. x ln x + C', 'C. x ln x − x + C', 'D. (ln x)²/2 + C'],
+            answer:2, solution:'分部积分：∫ln x dx = x ln x − ∫x·(1/x)dx = x ln x − x + C。', tags:['分部积分'] },
+          { id:'gs-306', source:'zhang', diff:'hard',
+            q:'求 ∫ dx/(sin x)。',
+            options:['A. ln|sin x|+C', 'B. ln|tan(x/2)|+C', 'C. −ln|csc x|+C', 'D. ln|csc x−cot x|+C'],
+            answer:3, solution:'∫dx/sin x = ∫csc x dx = ln|csc x − cot x| + C。也可写成ln|tan(x/2)|+C。', tags:['三角函数积分','万能公式'] },
+          { id:'gs-307', source:'li', diff:'hard',
+            q:'求 ∫ dx/(1+sin x)。',
+            options:['A. tan x + sec x + C', 'B. tan x − sec x + C', 'C. −tan x + C', 'D. cot x + C'],
+            answer:1, solution:'分子分母同乘1−sin x，∫(1−sin x)/cos²x dx = ∫sec²x dx − ∫tan x sec x dx = tan x − sec x + C。', tags:['三角有理式积分'] },
+        ]
+      },
+      {
+        id: 'gs-def-integral',
+        name: '定积分与反常积分',
+        questions: [
+          { id:'gs-401', source:'zhang', diff:'easy',
+            q:'计算 ∫₀¹ x dx。',
+            options:['A. 0', 'B. 1/2', 'C. 1', 'D. 2'],
+            answer:1, solution:'∫₀¹ x dx = x²/2|₀¹ = 1/2。', tags:['定积分计算'] },
+          { id:'gs-402', source:'li', diff:'medium',
+            q:'计算 ∫₀^π sin x dx。',
+            options:['A. 0', 'B. 1', 'C. 2', 'D. π'],
+            answer:2, solution:'∫₀^π sin x dx = −cos x|₀^π = −(−1−1) = 2。', tags:['定积分计算'] },
+          { id:'gs-403', source:'zhang', diff:'medium',
+            q:'判定反常积分 ∫₁^∞ dx/x² 的敛散性。',
+            options:['A. 发散', 'B. 收敛于1', 'C. 收敛于2', 'D. 收敛于1/2'],
+            answer:1, solution:'∫₁^∞ dx/x² = −1/x|₁^∞ = 0−(−1) = 1，收敛。', tags:['反常积分','p积分'] },
+          { id:'gs-404', source:'li', diff:'medium',
+            q:'计算 ∫₀¹ x·eˣ² dx。',
+            options:['A. (e−1)/2', 'B. e−1', 'C. e/2', 'D. (e+1)/2'],
+            answer:0, solution:'令u=x²，du=2x dx，∫₀¹ xeˣ²dx = (1/2)∫₀¹ eᵘdu = (e−1)/2。', tags:['换元积分'] },
+          { id:'gs-405', source:'zhang', diff:'hard',
+            q:'计算 ∫₀^∞ dx/(1+x²)。',
+            options:['A. π/4', 'B. π/2', 'C. π', 'D. 发散'],
+            answer:1, solution:'∫₀^∞ dx/(1+x²) = arctan x|₀^∞ = π/2 − 0 = π/2。', tags:['反常积分','反三角函数'] },
+          { id:'gs-406', source:'zhang', diff:'hard',
+            q:'求由 <span class="math">y=x²</span> 与 <span class="math">y=x</span> 围成的图形面积。',
+            options:['A. 1/3', 'B. 1/4', 'C. 1/6', 'D. 1/2'],
+            answer:2, solution:'交点为(0,0)和(1,1)。面积=∫₀¹(x−x²)dx=[x²/2−x³/3]₀¹=1/2−1/3=1/6。', tags:['定积分应用','面积'] },
+        ]
+      },
+      {
+        id: 'gs-multi-diff',
+        name: '多元函数微分学',
+        questions: [
+          { id:'gs-501', source:'zhang', diff:'easy',
+            q:'求 <span class="math">z = x² + y²</span> 的偏导数 ∂z/∂x。',
+            options:['A. x', 'B. 2x', 'C. 2x + 2y', 'D. x²'],
+            answer:1, solution:'对x求偏导，视y为常数：∂z/∂x = 2x。', tags:['偏导数'] },
+          { id:'gs-502', source:'li', diff:'medium',
+            q:'求 <span class="math">z = x²y + xy²</span> 的全微分 dz。',
+            options:['A. (2xy+y²)dx+(x²+2xy)dy', 'B. (2x+y)dx+(x+2y)dy', 'C. 2xydx+2xydy', 'D. (x²+y²)(dx+dy)'],
+            answer:0, solution:'∂z/∂x=2xy+y²，∂z/∂y=x²+2xy，dz=(2xy+y²)dx+(x²+2xy)dy。', tags:['全微分'] },
+          { id:'gs-503', source:'zhang', diff:'medium',
+            q:'求 <span class="math">z = x² + y²</span> 在 <span class="math">(1,1)</span> 处的梯度。',
+            options:['A. (1,1)', 'B. (2,2)', 'C. (1,2)', 'D. (2,1)'],
+            answer:1, solution:'∇z=(∂z/∂x, ∂z/∂y)=(2x,2y)，在(1,1)处为(2,2)。', tags:['梯度'] },
+          { id:'gs-504', source:'li', diff:'hard',
+            q:'求 <span class="math">z = x² + y²</span> 在约束 <span class="math">x + y = 1</span> 下的极值。',
+            options:['A. 最小值 1/2', 'B. 最小值 1', 'C. 最大值 1/2', 'D. 最大值 1'],
+            answer:0, solution:'代入y=1−x，z=x²+(1−x)²=2x²−2x+1=2(x−1/2)²+1/2，最小值为1/2。或用拉格朗日乘数法。', tags:['条件极值','拉格朗日乘数法'] },
+          { id:'gs-505', source:'zhang', diff:'hard',
+            q:'设 <span class="math">z = f(xy, x/y)</span>，求 <span class="math">∂z/∂x</span>。',
+            options:['A. f₁\'·y', 'B. f₁\'·y + f₂\'/y', 'C. f₁\'·y + f₂\'·(−y/x²)', 'D. f₁\'+f₂\''],
+            answer:1, solution:'令u=xy, v=x/y，∂z/∂x=f₁\'·∂u/∂x+f₂\'·∂v/∂x=f₁\'·y+f₂\'·(1/y)。', tags:['复合函数偏导','链式法则'] },
+        ]
+      },
+      {
+        id: 'gs-multi-integral',
+        name: '重积分',
+        questions: [
+          { id:'gs-601', source:'zhang', diff:'medium',
+            q:'计算 ∬<sub>D</sub> xy dxdy，其中 D: 0≤x≤1, 0≤y≤1。',
+            options:['A. 1/4', 'B. 1/2', 'C. 1', 'D. 1/8'],
+            answer:0, solution:'∬_D xy dxdy = ∫₀¹ x dx · ∫₀¹ y dy = (1/2)·(1/2) = 1/4。', tags:['二重积分'] },
+          { id:'gs-602', source:'li', diff:'medium',
+            q:'计算 ∬<sub>D</sub> (x+y) dxdy，D为圆 x²+y²≤1 的上半部分。',
+            options:['A. 2/3', 'B. 1/3', 'C. 0', 'D. π/3'],
+            answer:0, solution:'用极坐标：x=r cosθ, y=r sinθ，∬(x+y)dxdy=∫₀^π∫₀¹ r(cosθ+sinθ)·r dr dθ = (∫₀¹ r²dr)·(∫₀^π(cosθ+sinθ)dθ)=1/3·2=2/3。', tags:['二重积分','极坐标'] },
+          { id:'gs-603', source:'zhang', diff:'hard',
+            q:'交换积分次序：<span class="math">∫₀¹ dx ∫<sub>x</sub><sup>√x</sup> f(x,y) dy</span>。',
+            options:['A. ∫₀¹ dy ∫<sub>y²</sub><sup>y</sup> f dx', 'B. ∫₀¹ dy ∫<sub>0</sub><sup>y²</sup> f dx', 'C. ∫₀¹ dy ∫<sub>y²</sub><sup>1</sup> f dx', 'D. ∫₀¹ dy ∫<sub>0</sub><sup>y</sup> f dx'],
+            answer:0, solution:'区域：0≤x≤1，x≤y≤√x。改写为y的范围0≤y≤1，对每个y，x满足y²≤x≤y。', tags:['交换积分次序'] },
+        ]
+      },
+      {
+        id: 'gs-diff-eq',
+        name: '微分方程',
+        questions: [
+          { id:'gs-701', source:'zhang', diff:'easy',
+            q:'解微分方程：<span class="math">dy/dx = 2xy</span>。',
+            options:['A. y = Ceˣ²', 'B. y = Ce²ˣ', 'C. y = Cx²', 'D. y = eˣ² + C'],
+            answer:0, solution:'分离变量：dy/y = 2x dx，积分得ln|y|=x²+C，y=Ceˣ²。', tags:['可分离变量方程'] },
+          { id:'gs-702', source:'li', diff:'medium',
+            q:'解：<span class="math">y\'\' − 3y\' + 2y = 0</span>。',
+            options:['A. y=C₁eˣ+C₂e²ˣ', 'B. y=C₁e²ˣ+C₂e³ˣ', 'C. y=eˣ(C₁+C₂x)', 'D. y=C₁cos x+C₂sin x'],
+            answer:0, solution:'特征方程r²−3r+2=0，根为r=1,2，通解y=C₁eˣ+C₂e²ˣ。', tags:['常系数线性方程'] },
+          { id:'gs-703', source:'zhang', diff:'hard',
+            q:'解：<span class="math">y\'\' + y = sin x</span>。',
+            options:['A. y=C₁cos x+C₂sin x−(x cos x)/2', 'B. y=C₁cos x+C₂sin x+sin x/2', 'C. y=C₁cos x+C₂sin x−cos x/2', 'D. y=C₁cos x+C₂sin x+(cos x)/2'],
+            answer:0, solution:'齐次解y_h=C₁cos x+C₂sin x。特解设为y_p=x(Acos x+Bsin x)，代入得A=−1/2,B=0。', tags:['非齐次线性方程','待定系数法'] },
+        ]
+      },
+      {
+        id: 'gs-series',
+        name: '无穷级数',
+        questions: [
+          { id:'gs-801', source:'zhang', diff:'medium',
+            q:'判定级数 Σ<sub>n=1</sub><sup>∞</sup> 1/n² 的敛散性。',
+            options:['A. 发散', 'B. 收敛', 'C. 条件收敛', 'D. 不能确定'],
+            answer:1, solution:'p级数Σ1/nᵖ，p=2>1，收敛。', tags:['p级数','敛散性'] },
+          { id:'gs-802', source:'li', diff:'medium',
+            q:'求幂级数 Σ<sub>n=0</sub><sup>∞</sup> xⁿ 的收敛区间。',
+            options:['A. (−1,1)', 'B. [−1,1]', 'C. (−1,1]', 'D. [−1,1)'],
+            answer:0, solution:'几何级数，收敛半径R=1，在x=±1处发散，故收敛区间为(−1,1)。', tags:['幂级数','收敛半径'] },
+          { id:'gs-803', source:'zhang', diff:'hard',
+            q:'将 <span class="math">f(x) = 1/(1−x)</span> 展开为 <span class="math">x</span> 的幂级数。',
+            options:['A. Σxⁿ, |x|<1', 'B. Σnxⁿ⁻¹, |x|<1', 'C. Σxⁿ/n, |x|<1', 'D. Σ(−x)ⁿ, |x|<1'],
+            answer:0, solution:'1/(1−x) = 1+x+x²+... = Σxⁿ，|x|<1。', tags:['幂级数展开','几何级数'] },
+          { id:'gs-804', source:'li', diff:'hard',
+            q:'求幂级数 Σ<sub>n=1</sub><sup>∞</sup> nxⁿ⁻¹ 的和函数。',
+            options:['A. 1/(1−x)', 'B. 1/(1−x)²', 'C. x/(1−x)', 'D. (1+x)/(1−x)'],
+            answer:1, solution:'Σnxⁿ⁻¹=(Σxⁿ)\'=(1/(1−x))\'=1/(1−x)²，|x|<1。', tags:['幂级数求和','逐项求导'] },
+        ]
+      },
+    ]
+  },
+
+  xiandai: {
+    name: '线性代数',
+    chapters: [
+      {
+        id: 'xd-det',
+        name: '行列式',
+        questions: [
+          { id:'xd-001', source:'zhang', diff:'easy',
+            q:'计算二阶行列式：<span class="math">|1&nbsp;2; 3&nbsp;4|</span>。',
+            options:['A. −2', 'B. 2', 'C. 10', 'D. −10'],
+            answer:0, solution:'|a b; c d| = ad−bc = 1×4−2×3 = −2。', tags:['二阶行列式'] },
+          { id:'xd-002', source:'li', diff:'easy',
+            q:'三阶行列式 <span class="math">|A|</span> 中，某行全为0，则 <span class="math">|A|=</span>？',
+            options:['A. 0', 'B. 1', 'C. −1', 'D. 不确定'],
+            answer:0, solution:'行列式中有一行（列）全为零，行列式值为0。', tags:['行列式性质'] },
+          { id:'xd-003', source:'zhang', diff:'medium',
+            q:'设 A 为3阶方阵，|A|=2，则 |2A| = ?',
+            options:['A. 4', 'B. 8', 'C. 16', 'D. 2'],
+            answer:2, solution:'|kA| = kⁿ|A|，n=3，k=2，|2A|=2³×2=16。', tags:['行列式性质'] },
+          { id:'xd-004', source:'zhang', diff:'medium',
+            q:'计算行列式：<span class="math">|1&nbsp;a&nbsp;a²; 1&nbsp;b&nbsp;b²; 1&nbsp;c&nbsp;c²|</span>。',
+            options:['A. (b−a)(c−a)(c−b)', 'B. abc', 'C. a+b+c', 'D. (a−b)(b−c)(c−a)'],
+            answer:0, solution:'这是范德蒙行列式，值为(b−a)(c−a)(c−b)。', tags:['范德蒙行列式'] },
+          { id:'xd-005', source:'li', diff:'hard',
+            q:'设A, B为n阶方阵，则以下哪个不一定成立？',
+            options:['A. |AB|=|A||B|', 'B. |Aᵀ|=|A|', 'C. |A+B|=|A|+|B|', 'D. |A⁻¹|=1/|A|'],
+            answer:2, solution:'|A+B|不一定等于|A|+|B|，其他三个都是行列式的基本性质。', tags:['行列式性质'] },
+        ]
+      },
+      {
+        id: 'xd-matrix',
+        name: '矩阵',
+        questions: [
+          { id:'xd-101', source:'zhang', diff:'easy',
+            q:'设 <span class="math">A = [[1,2],[3,4]]</span>，求 A 的转置 Aᵀ。',
+            options:['A. [[1,2],[3,4]]', 'B. [[1,3],[2,4]]', 'C. [[4,3],[2,1]]', 'D. [[1,0],[0,1]]'],
+            answer:1, solution:'Aᵀ将行变列：第一行(1,2)变第一列，第二行(3,4)变第二列。', tags:['矩阵转置'] },
+          { id:'xd-102', source:'li', diff:'medium',
+            q:'设 <span class="math">A = [[1,2],[3,4]]</span>，求 A⁻¹。',
+            options:['A. [[−2,1],[1.5,−0.5]]', 'B. [[4,−2],[−3,1]]', 'C. [[4,3],[2,1]]', 'D. [[1,−2],[−3,4]]'],
+            answer:0, solution:'|A|=−2，A⁻¹=(1/|A|)[[4,−2],[−3,1]]=[[−2,1],[1.5,−0.5]]。', tags:['逆矩阵'] },
+          { id:'xd-103', source:'zhang', diff:'medium',
+            q:'设 A 是 m×n 矩阵，r(A)=r，则以下正确的是？',
+            options:['A. r ≤ min(m,n)', 'B. r = m', 'C. r = n', 'D. r > min(m,n)'],
+            answer:0, solution:'矩阵的秩不超过其行数和列数的最小值。', tags:['矩阵的秩'] },
+          { id:'xd-104', source:'zhang', diff:'hard',
+            q:'设 A 为 n 阶方阵，且 A² = A，则 A 的特征值只能是？',
+            options:['A. 0', 'B. 1', 'C. 0或1', 'D. −1或1'],
+            answer:2, solution:'设λ为特征值，Ax=λx，A²x=A(Ax)=λAx=λ²x，又A²=A，故λ²=λ，λ=0或1。', tags:['特征值','幂等矩阵'] },
+        ]
+      },
+      {
+        id: 'xd-vector',
+        name: '向量组',
+        questions: [
+          { id:'xd-201', source:'zhang', diff:'easy',
+            q:'向量组 α₁=(1,0,0), α₂=(0,1,0), α₃=(0,0,1) 的秩为？',
+            options:['A. 0', 'B. 1', 'C. 2', 'D. 3'],
+            answer:3, solution:'三个向量线性无关（标准单位向量），秩为3。', tags:['向量组的秩','线性无关'] },
+          { id:'xd-202', source:'li', diff:'medium',
+            q:'设 α₁,α₂,α₃ 线性无关，则 α₁+α₂, α₂+α₃, α₃+α₁ 是否线性无关？',
+            options:['A. 线性无关', 'B. 线性相关', 'C. 不一定', 'D. 仅当维数≥3时无关'],
+            answer:0, solution:'令k₁(α₁+α₂)+k₂(α₂+α₃)+k₃(α₃+α₁)=0，整理得(k₁+k₃)α₁+(k₁+k₂)α₂+(k₂+k₃)α₃=0，由α₁,α₂,α₃无关得k₁+k₃=k₁+k₂=k₂+k₃=0，解得k₁=k₂=k₃=0。', tags:['线性相关性'] },
+          { id:'xd-203', source:'zhang', diff:'medium',
+            q:'向量空间 R³ 的维数是？',
+            options:['A. 1', 'B. 2', 'C. 3', 'D. ∞'],
+            answer:2, solution:'R³中任意向量由3个坐标确定，维数为3。', tags:['向量空间','维数'] },
+        ]
+      },
+      {
+        id: 'xd-linear-system',
+        name: '线性方程组',
+        questions: [
+          { id:'xd-301', source:'zhang', diff:'easy',
+            q:'方程组 x+y=2, 2x+2y=4 的解的情况是？',
+            options:['A. 无解', 'B. 唯一解', 'C. 无穷多解', 'D. 不能确定'],
+            answer:2, solution:'第二个方程是第一个的2倍，实际上只有一个独立方程，有无穷多解。', tags:['线性方程组'] },
+          { id:'xd-302', source:'li', diff:'medium',
+            q:'齐次方程组 Ax=0 有非零解的充要条件是？',
+            options:['A. |A|≠0', 'B. r(A)=n', 'C. r(A)<n', 'D. A可逆'],
+            answer:2, solution:'Ax=0有非零解 ⟺ r(A)<n ⟺ |A|=0。', tags:['齐次方程组'] },
+          { id:'xd-303', source:'zhang', diff:'hard',
+            q:'设 A 为 m×n 矩阵，Ax=b 有解的充要条件是？',
+            options:['A. r(A)=m', 'B. r(A)=n', 'C. r(A)=r(A|b)', 'D. b=0'],
+            answer:2, solution:'线性方程组有解的充要条件是系数矩阵的秩等于增广矩阵的秩。', tags:['方程组有解条件'] },
+        ]
+      },
+      {
+        id: 'xd-eigen',
+        name: '特征值与特征向量',
+        questions: [
+          { id:'xd-401', source:'zhang', diff:'easy',
+            q:'矩阵 <span class="math">A = [[2,0],[0,3]]</span> 的特征值是？',
+            options:['A. 2, 2', 'B. 3, 3', 'C. 2, 3', 'D. 1, 5'],
+            answer:2, solution:'对角矩阵的特征值就是对角线元素：2和3。', tags:['特征值'] },
+          { id:'xd-402', source:'li', diff:'medium',
+            q:'若 λ 是 A 的特征值，则 A² 的特征值是？',
+            options:['A. λ', 'B. 2λ', 'C. λ²', 'D. 1/λ'],
+            answer:2, solution:'Ax=λx ⇒ A²x=A(λx)=λAx=λ²x。', tags:['特征值性质'] },
+          { id:'xd-403', source:'zhang', diff:'hard',
+            q:'n阶实对称矩阵是否一定可以相似对角化？',
+            options:['A. 一定可以', 'B. 一定不可以', 'C. 仅当特征值互异时', 'D. 仅当可逆时'],
+            answer:0, solution:'实对称矩阵一定可以正交相似对角化，这是实对称矩阵的重要性质。', tags:['实对称矩阵','对角化'] },
+          { id:'xd-404', source:'zhang', diff:'hard',
+            q:'已知 <span class="math">A = [[1,2],[2,1]]</span>，求正交矩阵 P 使 PᵀAP 为对角阵。',
+            options:['A. 特征向量正交，直接归一化', 'B. 需要施密特正交化', 'C. 不能对角化', 'D. P为单位阵'],
+            answer:0, solution:'特征值λ₁=3, λ₂=−1，对应特征向量v₁=(1,1)ᵀ, v₂=(1,−1)ᵀ，它们正交，归一化即得正交矩阵。', tags:['正交对角化'] },
+        ]
+      },
+      {
+        id: 'xd-quadratic',
+        name: '二次型',
+        questions: [
+          { id:'xd-501', source:'zhang', diff:'medium',
+            q:'二次型 <span class="math">f = x₁² + 2x₂² + 3x₃²</span> 的正惯性指数是？',
+            options:['A. 0', 'B. 1', 'C. 2', 'D. 3'],
+            answer:3, solution:'标准形中三个平方项系数都为正，正惯性指数为3。', tags:['正惯性指数'] },
+          { id:'xd-502', source:'li', diff:'medium',
+            q:'判定 <span class="math">f = x₁² + x₂²</span> 的正定性。',
+            options:['A. 正定', 'B. 半正定', 'C. 负定', 'D. 不定'],
+            answer:1, solution:'f=x₁²+x₂²≥0，但当x₁=0,x₂=0时f=0，且f可以等于0（非零解时也成立，当x₃任意时）。实际上对这个二元形式，当(x₁,x₂)≠(0,0)时f>0，是正定的。等等，这是半正定？不，对任意非零向量f>0，是正定。', tags:['二次型','正定性'] },
+          { id:'xd-503', source:'zhang', diff:'hard',
+            q:'二次型 <span class="math">f = x₁² − 2x₁x₂ + 2x₂²</span> 的矩阵是？',
+            options:['A. [[1,−1],[−1,2]]', 'B. [[1,−2],[0,2]]', 'C. [[1,0],[−2,2]]', 'D. [[1,−2],[−2,2]]'],
+            answer:0, solution:'x₁²系数为1，x₂²系数为2，x₁x₂系数为−2，对称分配得矩阵[[1,−1],[−1,2]]。', tags:['二次型矩阵'] },
+        ]
+      },
+    ]
+  },
+
+  gailv: {
+    name: '概率论与数理统计',
+    chapters: [
+      {
+        id: 'gl-event',
+        name: '随机事件与概率',
+        questions: [
+          { id:'gl-001', source:'zhang', diff:'easy',
+            q:'掷一枚均匀骰子，出现偶数的概率是？',
+            options:['A. 1/6', 'B. 1/3', 'C. 1/2', 'D. 2/3'],
+            answer:2, solution:'偶数点数为2,4,6，共3个，P=3/6=1/2。', tags:['古典概型'] },
+          { id:'gl-002', source:'li', diff:'easy',
+            q:'设 P(A)=0.4, P(B)=0.3, A与B互斥，则 P(A∪B)=?',
+            options:['A. 0.7', 'B. 0.12', 'C. 0.1', 'D. 0.58'],
+            answer:0, solution:'A与B互斥，P(A∪B)=P(A)+P(B)=0.4+0.3=0.7。', tags:['概率加法公式','互斥事件'] },
+          { id:'gl-003', source:'zhang', diff:'medium',
+            q:'设 P(A)=0.5, P(B)=0.4, P(AB)=0.2，求 P(A|B)。',
+            options:['A. 0.4', 'B. 0.5', 'C. 0.2', 'D. 0.8'],
+            answer:1, solution:'P(A|B)=P(AB)/P(B)=0.2/0.4=0.5。', tags:['条件概率'] },
+          { id:'gl-004', source:'li', diff:'medium',
+            q:'三人独立破译密码，每人破译概率分别为 0.5, 0.6, 0.7，密码被破译的概率是？',
+            options:['A. 0.94', 'B. 0.21', 'C. 0.79', 'D. 0.06'],
+            answer:0, solution:'P(被破译)=1−P(都失败)=1−0.5×0.4×0.3=1−0.06=0.94。', tags:['独立事件','对立事件'] },
+          { id:'gl-005', source:'zhang', diff:'hard',
+            q:'（贝叶斯公式）某病发病率为0.5%，检测准确率为99%，某人检测为阳性，实际患病的概率约为？',
+            options:['A. 99%', 'B. 50%', 'C. 33%', 'D. 约33%'],
+            answer:3, solution:'P(病|阳)=P(阳|病)P(病)/[P(阳|病)P(病)+P(阳|无病)P(无病)]=0.99×0.005/(0.99×0.005+0.01×0.995)≈0.332。', tags:['贝叶斯公式'] },
+        ]
+      },
+      {
+        id: 'gl-1d-var',
+        name: '一维随机变量',
+        questions: [
+          { id:'gl-101', source:'zhang', diff:'easy',
+            q:'设 X ~ N(0,1)，求 P(|X|≤1)。',
+            options:['A. ≈0.68', 'B. ≈0.95', 'C. ≈0.99', 'D. 0.5'],
+            answer:0, solution:'标准正态分布：P(|X|≤1)=Φ(1)−Φ(−1)≈0.8413−0.1587=0.6826。', tags:['正态分布','标准正态'] },
+          { id:'gl-102', source:'li', diff:'medium',
+            q:'设 X 服从参数为 λ 的指数分布，求 E(X)。',
+            options:['A. λ', 'B. 1/λ', 'C. λ²', 'D. 1/λ²'],
+            answer:1, solution:'指数分布 Exp(λ) 的期望 E(X)=1/λ。', tags:['指数分布','期望'] },
+          { id:'gl-103', source:'zhang', diff:'medium',
+            q:'设 X ~ B(n,p)，求 D(X)。',
+            options:['A. np', 'B. np(1−p)', 'C. p(1−p)', 'D. np²'],
+            answer:1, solution:'二项分布的方差 D(X)=np(1−p)。', tags:['二项分布','方差'] },
+          { id:'gl-104', source:'zhang', diff:'hard',
+            q:'设 X 的分布函数为 F(x)，求 Y = 2X + 1 的分布函数。',
+            options:['A. F((y−1)/2)', 'B. 2F(y)+1', 'C. F(y/2)+1', 'D. (F(y)−1)/2'],
+            answer:0, solution:'F_Y(y)=P(Y≤y)=P(2X+1≤y)=P(X≤(y−1)/2)=F((y−1)/2)。', tags:['分布函数','随机变量函数'] },
+        ]
+      },
+      {
+        id: 'gl-multi-var',
+        name: '多维随机变量',
+        questions: [
+          { id:'gl-201', source:'zhang', diff:'medium',
+            q:'设 (X,Y) 服从区域 D: 0≤x≤1, 0≤y≤1 上的均匀分布，求 P(X+Y≤1)。',
+            options:['A. 1/4', 'B. 1/2', 'C. 3/4', 'D. 1'],
+            answer:1, solution:'区域面积为1，X+Y≤1是左下三角形面积为1/2，P=1/2。', tags:['二维均匀分布'] },
+          { id:'gl-202', source:'li', diff:'medium',
+            q:'若 X 和 Y 独立，则 E(XY)=?',
+            options:['A. E(X)E(Y)', 'B. E(X)+E(Y)', 'C. E(X)/E(Y)', 'D. 不确定'],
+            answer:0, solution:'独立 ⇒ E(XY)=E(X)E(Y)。', tags:['独立性','期望'] },
+          { id:'gl-203', source:'zhang', diff:'hard',
+            q:'设 X, Y 独立同分布 ~ N(0,1)，求 Z=X+Y 的分布。',
+            options:['A. N(0,1)', 'B. N(0,2)', 'C. N(0,√2)', 'D. χ²(2)'],
+            answer:1, solution:'独立正态变量的线性组合仍为正态，E(Z)=0，D(Z)=D(X)+D(Y)=2，故Z~N(0,2)。', tags:['正态分布可加性'] },
+        ]
+      },
+      {
+        id: 'gl-moment',
+        name: '数字特征',
+        questions: [
+          { id:'gl-301', source:'zhang', diff:'easy',
+            q:'设 X ~ P(λ)（泊松分布），则 E(X)=?',
+            options:['A. λ', 'B. 1/λ', 'C. λ²', 'D. √λ'],
+            answer:0, solution:'泊松分布的期望 E(X)=λ。', tags:['泊松分布','期望'] },
+          { id:'gl-302', source:'li', diff:'medium',
+            q:'设 E(X)=μ, D(X)=σ²，则 E(X²)=?',
+            options:['A. μ²', 'B. σ²', 'C. μ²+σ²', 'D. μ²−σ²'],
+            answer:2, solution:'由 D(X)=E(X²)−[E(X)]² 得 E(X²)=D(X)+[E(X)]²=σ²+μ²。', tags:['方差公式'] },
+          { id:'gl-303', source:'zhang', diff:'medium',
+            q:'若 X 和 Y 的相关系数 ρ=0，则？',
+            options:['A. X和Y独立', 'B. X和Y不相关', 'C. Cov(X,Y)=1', 'D. D(X+Y)=D(X)+D(Y)+2Cov'],
+            answer:1, solution:'ρ=0意味着不相关，但不一定独立（除非正态分布）。ρ=0时Cov=0，D(X+Y)=D(X)+D(Y)。', tags:['相关系数','不相关'] },
+          { id:'gl-304', source:'zhang', diff:'hard',
+            q:'设 X 的期望 E(X)=2，方差 D(X)=1，用切比雪夫不等式估计 P(|X−2|≥3)。',
+            options:['A. ≤ 1/9', 'B. ≤ 1/3', 'C. ≥ 8/9', 'D. = 1/3'],
+            answer:0, solution:'P(|X−μ|≥ε) ≤ σ²/ε² = 1/9。', tags:['切比雪夫不等式'] },
+        ]
+      },
+      {
+        id: 'gl-law',
+        name: '大数定律与中心极限定理',
+        questions: [
+          { id:'gl-401', source:'zhang', diff:'medium',
+            q:'设 X₁,X₂,...,Xₙ i.i.d，E(Xᵢ)=μ，D(Xᵢ)=σ²，则当 n→∞ 时，样本均值 <span class="math">X̄ₙ</span> 依概率收敛于？',
+            options:['A. 0', 'B. σ²', 'C. μ', 'D. √n·μ'],
+            answer:2, solution:'由大数定律，样本均值依概率收敛于总体均值μ。', tags:['大数定律'] },
+          { id:'gl-402', source:'li', diff:'hard',
+            q:'由中心极限定理，当 n 充分大时，<span class="math">(∑Xᵢ − nμ)/(σ√n)</span> 近似服从什么分布？',
+            options:['A. N(0,1)', 'B. t(n−1)', 'C. χ²(n)', 'D. F(m,n)'],
+            answer:0, solution:'由林德伯格-莱维中心极限定理，标准化后的和近似服从标准正态分布 N(0,1)。', tags:['中心极限定理'] },
+        ]
+      },
+      {
+        id: 'gl-statistics',
+        name: '数理统计',
+        questions: [
+          { id:'gl-501', source:'zhang', diff:'easy',
+            q:'样本方差 <span class="math">S² = (1/(n−1))Σ(Xᵢ−X̄)²</span> 是总体方差 σ² 的？',
+            options:['A. 有偏估计', 'B. 无偏估计', 'C. 相合估计', 'D. 有效估计'],
+            answer:1, solution:'E(S²)=σ²，样本方差是总体方差的无偏估计。', tags:['无偏估计','样本方差'] },
+          { id:'gl-502', source:'li', diff:'medium',
+            q:'设 X₁,...,Xₙ ~ N(μ,σ²)，X̄ 与 S² 是否独立？',
+            options:['A. 独立', 'B. 不独立', 'C. 仅当n很大时独立', 'D. 仅当μ=0时独立'],
+            answer:0, solution:'对于正态总体，样本均值 X̄ 与样本方差 S² 相互独立。', tags:['正态总体','独立性'] },
+          { id:'gl-503', source:'zhang', diff:'hard',
+            q:'求正态总体 N(μ,σ²) 中 μ 的置信水平为 1−α 的置信区间（σ²已知）。',
+            options:['A. X̄ ± z_{α/2}·σ/√n', 'B. X̄ ± t_{α/2}·S/√n', 'C. X̄ ± z_{α/2}·S/√n', 'D. X̄ ± t_{α/2}·σ/√n'],
+            answer:0, solution:'σ²已知时用z分位数：X̄ ± z_{α/2}·σ/√n。', tags:['置信区间'] },
+        ]
+      },
+    ]
+  }
+};
+
+// ============ STATE ============
+let currentSubject = null;
+let currentChapter = 'all';
+let currentDiff = 'all';
+let currentStatus = 'all';
+let progress = {}; // { questionId: 'done' | 'wrong' | 'todo' }
+
+// ============ INIT ============
+function init() {
+  // Merge new question data into existing data
+  if (typeof newQuestionData !== 'undefined') {
+    for (const [subjKey, subjData] of Object.entries(newQuestionData)) {
+      if (questionData[subjKey]) {
+        for (const newCh of subjData.chapters) {
+          const existingCh = questionData[subjKey].chapters.find(c => c.id === newCh.id);
+          if (existingCh) {
+            // Append new questions (avoiding duplicates by ID)
+            const existingIds = new Set(existingCh.questions.map(q => q.id));
+            for (const q of newCh.questions) {
+              if (!existingIds.has(q.id)) {
+                existingCh.questions.push(q);
+                existingIds.add(q.id);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  loadProgress();
+  loadBookmarks();
+  loadTheme();
+  updateStats();
+  renderSubjectCards();
+  setupSearch();
+  setupBackTop();
+  checkStreak();
+
+  // Update hero stats
+  const totalQ = countTotal();
+  document.getElementById('totalCount').textContent = totalQ;
+}
+
+function countTotal() {
+  let total = 0;
+  for (const subj of Object.values(questionData)) {
+    for (const ch of subj.chapters) {
+      total += ch.questions.length;
+    }
+  }
+  return total;
+}
+
+function countBySubject(subjectKey) {
+  let total = 0;
+  for (const ch of questionData[subjectKey].chapters) {
+    total += ch.questions.length;
+  }
+  return total;
+}
+
+function countDoneBySubject(subjectKey) {
+  let done = 0;
+  for (const ch of questionData[subjectKey].chapters) {
+    for (const q of ch.questions) {
+      if (progress[q.id] === 'done') done++;
+    }
+  }
+  return done;
+}
+
+function countDoneTotal() {
+  let done = 0;
+  for (const subj of Object.values(questionData)) {
+    for (const ch of subj.chapters) {
+      for (const q of ch.questions) {
+        if (progress[q.id] === 'done') done++;
+      }
+    }
+  }
+  return done;
+}
+
+// ============ PROGRESS ============
+function loadProgress() {
+  const saved = localStorage.getItem('kaoyan-math-progress');
+  if (saved) {
+    try { progress = JSON.parse(saved); } catch(e) { progress = {}; }
+  }
+}
+
+function saveProgress() {
+  localStorage.setItem('kaoyan-math-progress', JSON.stringify(progress));
+}
+
+// ============ BOOKMARKS ============
+let bookmarks = new Set();
+function loadBookmarks() {
+  const saved = localStorage.getItem('kaoyan-math-bookmarks');
+  if (saved) {
+    try { bookmarks = new Set(JSON.parse(saved)); } catch(e) { bookmarks = new Set(); }
+  }
+}
+function saveBookmarks() {
+  localStorage.setItem('kaoyan-math-bookmarks', JSON.stringify([...bookmarks]));
+}
+function toggleBookmark(qid, btn) {
+  if (bookmarks.has(qid)) {
+    bookmarks.delete(qid);
+    if (btn) { btn.classList.remove('active'); btn.textContent = '☆'; }
+  } else {
+    bookmarks.add(qid);
+    if (btn) { btn.classList.add('active'); btn.textContent = '★'; }
+  }
+  saveBookmarks();
+}
+
+// ============ KNOWLEDGE GRAPH DATA ============
+const knowledgeGraph = {
+  nodes: [
+    { id:'极限', group:'gaoshu', x:0.15, y:0.2 },
+    { id:'连续性', group:'gaoshu', x:0.25, y:0.35 },
+    { id:'导数', group:'gaoshu', x:0.35, y:0.15 },
+    { id:'微分', group:'gaoshu', x:0.45, y:0.3 },
+    { id:'中值定理', group:'gaoshu', x:0.5, y:0.12 },
+    { id:'不定积分', group:'gaoshu', x:0.6, y:0.25 },
+    { id:'定积分', group:'gaoshu', x:0.7, y:0.15 },
+    { id:'多元微分', group:'gaoshu', x:0.78, y:0.3 },
+    { id:'重积分', group:'gaoshu', x:0.85, y:0.2 },
+    { id:'微分方程', group:'gaoshu', x:0.7, y:0.45 },
+    { id:'无穷级数', group:'gaoshu', x:0.55, y:0.5 },
+    { id:'行列式', group:'xiandai', x:0.1, y:0.6 },
+    { id:'矩阵', group:'xiandai', x:0.2, y:0.55 },
+    { id:'向量组', group:'xiandai', x:0.3, y:0.6 },
+    { id:'线性方程组', group:'xiandai', x:0.4, y:0.58 },
+    { id:'特征值', group:'xiandai', x:0.5, y:0.62 },
+    { id:'二次型', group:'xiandai', x:0.6, y:0.58 },
+    { id:'随机事件', group:'gailv', x:0.1, y:0.85 },
+    { id:'随机变量', group:'gailv', x:0.25, y:0.8 },
+    { id:'多维分布', group:'gailv', x:0.4, y:0.82 },
+    { id:'数字特征', group:'gailv', x:0.55, y:0.83 },
+    { id:'大数定律', group:'gailv', x:0.7, y:0.8 },
+    { id:'数理统计', group:'gailv', x:0.85, y:0.85 },
+  ],
+  edges: [
+    ['极限','连续性'],['极限','导数'],['连续性','导数'],
+    ['导数','微分'],['导数','中值定理'],['微分','中值定理'],
+    ['导数','不定积分'],['不定积分','定积分'],['不定积分','微分方程'],
+    ['定积分','重积分'],['定积分','无穷级数'],['导数','多元微分'],
+    ['多元微分','重积分'],['重积分','微分方程'],
+    ['行列式','矩阵'],['矩阵','向量组'],['矩阵','线性方程组'],
+    ['向量组','线性方程组'],['矩阵','特征值'],['特征值','二次型'],
+    ['线性方程组','二次型'],
+    ['随机事件','随机变量'],['随机变量','多维分布'],['随机变量','数字特征'],
+    ['多维分布','数字特征'],['数字特征','大数定律'],['大数定律','数理统计'],
+  ]
+};
+
+// Compute proficiency per knowledge tag
+function getTagProficiency() {
+  const tagStats = {};
+  for (const subj of Object.values(questionData)) {
+    for (const ch of subj.chapters) {
+      for (const q of ch.questions) {
+        const status = progress[q.id];
+        if (!status || status === 'todo') continue;
+        for (const tag of (q.tags || [])) {
+          if (!tagStats[tag]) tagStats[tag] = { done:0, wrong:0 };
+          if (status === 'done') tagStats[tag].done++;
+          if (status === 'wrong') tagStats[tag].wrong++;
+        }
+      }
+    }
+  }
+  const result = {};
+  for (const [tag, s] of Object.entries(tagStats)) {
+    const total = s.done + s.wrong;
+    result[tag] = total > 0 ? Math.round(s.done / total * 100) : 0;
+  }
+  return result;
+}
+
+// Match node proficiency from tags
+function getNodeProficiency(nodeId) {
+  const prof = getTagProficiency();
+  // Map node name to possible tags
+  const relatedTags = Object.keys(prof).filter(t => t.includes(nodeId) || nodeId.includes(t));
+  if (relatedTags.length === 0) return -1;
+  const avg = relatedTags.reduce((s, t) => s + prof[t], 0) / relatedTags.length;
+  return Math.round(avg);
+}
+
+// ============ EMBEDDED KNOWLEDGE GRAPH (Animated) ============
+let kgEmbedAnimId = null;
+let kgEmbedNodes = [];
+let kgEmbedHovered = null;
+let kgEmbedDragged = null;
+
+function renderEmbeddedKnowledgeGraph() {
+  const wrap = document.getElementById('kgEmbedWrap');
+  const canvas = document.getElementById('kgEmbedCanvas');
+  if (!wrap || !canvas) return;
+  if (kgEmbedAnimId) cancelAnimationFrame(kgEmbedAnimId);
+
+  const W = wrap.clientWidth;
+  const H = wrap.clientHeight;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * DPR;
+  canvas.height = H * DPR;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  const pad = 50;
+  const nodes = knowledgeGraph.nodes.map(n => ({
+    id: n.id, group: n.group,
+    x: pad + (n.x || 0.5) * (W - 2 * pad),
+    y: pad + (n.y || 0.5) * (H - 2 * pad),
+    vx: 0, vy: 0, r: 18,
+    pulse: Math.random() * Math.PI * 2
+  }));
+  kgEmbedNodes = nodes;
+  let mouseX = -100, mouseY = -100;
+
+  // Tooltip element
+  let tooltip = wrap.querySelector('.kg-tooltip');
+  if (!tooltip) {
+    tooltip = document.createElement('div');
+    tooltip.className = 'kg-tooltip';
+    wrap.appendChild(tooltip);
+  }
+
+  canvas.onmousemove = (e) => {
+    const rect = canvas.getBoundingClientRect();
+    mouseX = e.clientX - rect.left;
+    mouseY = e.clientY - rect.top;
+
+    if (kgEmbedDragged) {
+      kgEmbedDragged.x = mouseX;
+      kgEmbedDragged.y = mouseY;
+      kgEmbedDragged.vx = kgEmbedDragged.vy = 0;
+    }
+
+    // Check hover
+    kgEmbedHovered = null;
+    for (const n of nodes) {
+      const dx = mouseX - n.x, dy = mouseY - n.y;
+      if (Math.sqrt(dx*dx + dy*dy) < n.r + 6) {
+        kgEmbedHovered = n;
+        tooltip.textContent = n.id;
+        tooltip.style.left = n.x + 'px';
+        tooltip.style.top = n.y + 'px';
+        tooltip.classList.add('show');
+        canvas.style.cursor = 'pointer';
+        break;
+      }
+    }
+    if (!kgEmbedHovered) {
+      tooltip.classList.remove('show');
+      canvas.style.cursor = kgEmbedDragged ? 'grabbing' : 'grab';
+    }
+  };
+
+  canvas.onmousedown = (e) => {
+    if (kgEmbedHovered) {
+      kgEmbedDragged = kgEmbedHovered;
+      canvas.style.cursor = 'grabbing';
+    }
+  };
+  canvas.onmouseup = () => { kgEmbedDragged = null; canvas.style.cursor = 'grab'; };
+  canvas.onmouseleave = () => { kgEmbedDragged = null; kgEmbedHovered = null; tooltip.classList.remove('show'); };
+
+  // Touch support
+  canvas.ontouchstart = (e) => {
+    if (e.touches.length === 1) {
+      const rect = canvas.getBoundingClientRect();
+      const tx = e.touches[0].clientX - rect.left;
+      const ty = e.touches[0].clientY - rect.top;
+      for (const n of nodes) {
+        if (Math.hypot(tx - n.x, ty - n.y) < n.r + 6) {
+          kgEmbedDragged = n; break;
+        }
+      }
+    }
+  };
+  canvas.ontouchmove = (e) => {
+    if (kgEmbedDragged && e.touches.length === 1) {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      kgEmbedDragged.x = e.touches[0].clientX - rect.left;
+      kgEmbedDragged.y = e.touches[0].clientY - rect.top;
+    }
+  };
+  canvas.ontouchend = () => { kgEmbedDragged = null; };
+
+  const groupColors = { gaoshu: '#4f46e5', xiandai: '#d97706', gailv: '#059669' };
+
+  function getNodeColor(n) {
+    const prof = getNodeProficiency(n.id);
+    if (prof < 0) return '#94a3b8';
+    if (prof >= 80) return '#10b981';
+    if (prof >= 40) return '#f59e0b';
+    return '#ef4444';
+  }
+
+  let frame = 0;
+  function animate() {
+    frame++;
+    ctx.clearRect(0, 0, W, H);
+
+    // Force simulation (continuous gentle forces)
+    for (const n of nodes) {
+      if (n === kgEmbedDragged) continue;
+      // Center gravity
+      n.vx += (W/2 - n.x) * 0.0003;
+      n.vy += (H/2 - n.y) * 0.0003;
+      // Repulsion
+      for (const m of nodes) {
+        if (m === n) continue;
+        const dx = n.x - m.x, dy = n.y - m.y;
+        const dist = Math.max(1, Math.sqrt(dx*dx + dy*dy));
+        const force = 200 / (dist * dist);
+        n.vx += (dx / dist) * force * 0.04;
+        n.vy += (dy / dist) * force * 0.04;
+      }
+      // Damping
+      n.vx *= 0.85;
+      n.vy *= 0.85;
+      n.x += n.vx;
+      n.y += n.vy;
+      n.x = Math.max(n.r, Math.min(W - n.r, n.x));
+      n.y = Math.max(n.r, Math.min(H - n.r, n.y));
+    }
+
+    // Draw edges with pulse animation
+    const drawnEdges = new Set();
+    for (const [a, b] of knowledgeGraph.edges) {
+      const na = nodes.find(n => n.id === a);
+      const nb = nodes.find(n => n.id === b);
+      if (!na || !nb) continue;
+      const key = [a,b].sort().join('-');
+      if (drawnEdges.has(key)) continue;
+      drawnEdges.add(key);
+
+      const alpha = 0.25 + 0.08 * Math.sin(frame * 0.04 + (na.x + nb.x) * 0.01);
+      const highlighted = kgEmbedHovered && (kgEmbedHovered === na || kgEmbedHovered === nb);
+      ctx.beginPath();
+      ctx.moveTo(na.x, na.y);
+      ctx.lineTo(nb.x, nb.y);
+      ctx.strokeStyle = highlighted
+        ? 'rgba(99,102,241,0.7)'
+        : `rgba(148,163,184,${alpha.toFixed(2)})`;
+      ctx.lineWidth = highlighted ? 2.5 : 1;
+      ctx.stroke();
+    }
+
+    // Draw nodes with glow + pulse
+    for (const n of nodes) {
+      const color = getNodeColor(n);
+      const isHovered = n === kgEmbedHovered;
+      const r = isHovered ? n.r + 6 : n.r + 2 + Math.sin(frame * 0.06 + n.pulse) * 2;
+
+      // Outer glow
+      for (let g = 2; g >= 0; g--) {
+        const grad = ctx.createRadialGradient(n.x, n.y, n.r * 0.3, n.x, n.y, r + g * 6);
+        grad.addColorStop(0, color);
+        grad.addColorStop(0.5, color + '44');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + g * 6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Node circle
+      ctx.fillStyle = color;
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      // Highlight ring on hover
+      if (isHovered) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 3;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath();
+        ctx.arc(n.x, n.y, r + 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Label
+      ctx.fillStyle = '#1e293b';
+      ctx.font = `600 ${isHovered ? 12 : 10}px -apple-system, sans-serif`;
+      ctx.textAlign = 'center';
+      ctx.fillText(n.id, n.x, n.y + n.r + 16);
+    }
+
+    kgEmbedAnimId = requestAnimationFrame(animate);
+  }
+
+  animate();
+}
+function showKnowledgeGraph() {
+  // Navigate to stats detail page where the knowledge graph is embedded
+  navigateTo('stats');
+}
+
+function closeKGModal(e) {
+  if (e && e.target !== document.getElementById('kgModal')) return;
+  document.getElementById('kgModal').classList.remove('show');
+}
+
+function renderKnowledgeGraph() {
+  const wrap = document.getElementById('kgCanvasWrap');
+  const canvas = document.getElementById('kgCanvas');
+  const W = wrap.clientWidth;
+  const H = wrap.clientHeight || 480;
+  canvas.width = W * 2;
+  canvas.height = H * 2;
+  canvas.style.width = W + 'px';
+  canvas.style.height = H + 'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(2, 2);
+
+  const pad = 40;
+  const nodes = knowledgeGraph.nodes.map(n => ({
+    ...n,
+    px: pad + n.x * (W - 2 * pad),
+    py: pad + n.y * (H - 2 * pad),
+    vx: 0, vy: 0
+  }));
+
+  // Simulate force layout (few iterations for stability)
+  for (let iter = 0; iter < 80; iter++) {
+    // Repulsion between all pairs
+    for (let i = 0; i < nodes.length; i++) {
+      for (let j = i + 1; j < nodes.length; j++) {
+        const dx = nodes[i].px - nodes[j].px;
+        const dy = nodes[i].py - nodes[j].py;
+        const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+        const force = 300 / (dist * dist);
+        nodes[i].vx += (dx / dist) * force;
+        nodes[i].vy += (dy / dist) * force;
+        nodes[j].vx -= (dx / dist) * force;
+        nodes[j].vy -= (dy / dist) * force;
+      }
+    }
+    // Attraction along edges
+    for (const [a, b] of knowledgeGraph.edges) {
+      const na = nodes.find(n => n.id === a);
+      const nb = nodes.find(n => n.id === b);
+      if (!na || !nb) continue;
+      const dx = nb.px - na.px;
+      const dy = nb.py - na.py;
+      const dist = Math.max(1, Math.sqrt(dx * dx + dy * dy));
+      const force = (dist - 60) * 0.01;
+      na.vx += (dx / dist) * force;
+      na.vy += (dy / dist) * force;
+      nb.vx -= (dx / dist) * force;
+      nb.vy -= (dy / dist) * force;
+    }
+    // Center gravity
+    for (const n of nodes) {
+      const cx = W / 2, cy = H / 2;
+      n.vx += (cx - n.px) * 0.001;
+      n.vy += (cy - n.py) * 0.001;
+      n.vx *= 0.6;
+      n.vy *= 0.6;
+      n.px += n.vx;
+      n.py += n.vy;
+      n.px = Math.max(12, Math.min(W - 12, n.px));
+      n.py = Math.max(12, Math.min(H - 12, n.py));
+      n.vx = n.vy = 0;
+    }
+  }
+
+  // Draw
+  ctx.clearRect(0, 0, W, H);
+
+  // Edges
+  const drawnEdges = new Set();
+  for (const [a, b] of knowledgeGraph.edges) {
+    const na = nodes.find(n => n.id === a);
+    const nb = nodes.find(n => n.id === b);
+    if (!na || !nb) continue;
+    const key = [a,b].sort().join('-');
+    if (drawnEdges.has(key)) continue;
+    drawnEdges.add(key);
+    ctx.beginPath();
+    ctx.moveTo(na.px, na.py);
+    ctx.lineTo(nb.px, nb.py);
+    ctx.strokeStyle = 'rgba(148,163,184,0.3)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+
+  // Nodes
+  const groupColors = { gaoshu: '#4f46e5', xiandai: '#d97706', gailv: '#059669' };
+  const profColors = [
+    { max: -1, color: '#94a3b8' },  // unrated
+    { max: 39, color: '#ef4444' },   // weak
+    { max: 79, color: '#f59e0b' },   // medium
+    { max: 100, color: '#10b981' },  // good
+  ];
+
+  for (const n of nodes) {
+    const prof = getNodeProficiency(n.id);
+    let fillColor = profColors[0].color;
+    for (const pc of profColors) {
+      if (prof <= pc.max) { fillColor = pc.color; break; }
+    }
+    if (prof < 0) fillColor = '#94a3b8';
+
+    // Glow
+    const glow = ctx.createRadialGradient(n.px, n.py, 0, n.px, n.py, 28);
+    glow.addColorStop(0, fillColor);
+    glow.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(n.px, n.py, 28, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Node circle
+    ctx.fillStyle = fillColor;
+    ctx.beginPath();
+    ctx.arc(n.px, n.py, 10, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#fff';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Label
+    ctx.fillStyle = '#1e293b';
+    ctx.font = '600 11px -apple-system, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(n.id, n.px, n.py + 24);
+  }
+}
+
+function renderProficiencyList() {
+  const prof = getTagProficiency();
+  const entries = Object.entries(prof).sort((a, b) => b[1] - a[1]);
+  const list = document.getElementById('profList');
+  if (entries.length === 0) {
+    list.innerHTML = '<p style="text-align:center;color:var(--text-muted)">完成题目后这里将显示各知识点的熟练度</p>';
+    return;
+  }
+  list.innerHTML = entries.map(([tag, pct]) => {
+    const cls = pct >= 80 ? 'high' : pct >= 40 ? 'mid' : 'low';
+    return `<div class="prof-item">
+      <span class="prof-tag">${tag}</span>
+      <div class="prof-bar-wrap">
+        <div class="prof-bar-fill ${cls}" style="width:${Math.max(4, pct)}%">${pct}%</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============ WRONG QUESTION & BOOKMARK FILTERS ============
+function filterWrongQuestions() {
+  let foundSubject = null;
+  // Find a subject with wrong answers
+  for (const sk of ['gaoshu','xiandai','gailv']) {
+    for (const ch of questionData[sk].chapters) {
+      if (ch.questions.some(q => progress[q.id] === 'wrong')) {
+        foundSubject = sk; break;
+      }
+    }
+    if (foundSubject) break;
+  }
+  if (!foundSubject) {
+    showToast('还没有错题，继续加油！');
+    return;
+  }
+  // Navigate to question page
+  if (currentPage !== 'question') {
+    navigateTo('math');
+    selectSubject(foundSubject);
+  }
+  // Apply wrong status filter
+  currentStatus = 'wrong';
+  document.querySelectorAll('#statusFilter .filter-chip').forEach(b => b.classList.remove('active'));
+  const wrongBtn = document.querySelector('#statusFilter .filter-chip[data-status="wrong"]');
+  if (wrongBtn) wrongBtn.classList.add('active');
+  renderQuestions();
+  showToast('错题本：共 ' + getFilteredQuestions().length + ' 道错题');
+}
+
+function filterBookmarkedQuestions() {
+  if (bookmarks.size === 0) {
+    showToast('还没有收藏题目，点击题目旁的 ☆ 收藏吧');
+    return;
+  }
+  let foundSubject = null;
+  // Find a subject with bookmarked questions
+  for (const sk of ['gaoshu','xiandai','gailv']) {
+    for (const ch of questionData[sk].chapters) {
+      if (ch.questions.some(q => bookmarks.has(q.id))) {
+        foundSubject = sk; break;
+      }
+    }
+    if (foundSubject) break;
+  }
+  if (!foundSubject) {
+    showToast('当前没有收藏的数学题');
+    return;
+  }
+  // Navigate to question page
+  if (currentPage !== 'question') {
+    navigateTo('math');
+    selectSubject(foundSubject);
+  }
+  // Show bookmarked only
+  renderBookmarkedOnly();
+  showToast('收藏夹：共 ' + bookmarks.size + ' 道收藏题');
+}
+
+function renderBookmarkedOnly() {
+  const grid = document.getElementById('questionsGrid');
+  const empty = document.getElementById('emptyState');
+  const allQs = getFilteredQuestions().filter(q => bookmarks.has(q.id));
+  if (allQs.length === 0) {
+    // Try all questions in subject
+    const allInSubject = [];
+    for (const ch of questionData[currentSubject].chapters) {
+      for (const q of ch.questions) {
+        if (bookmarks.has(q.id)) allInSubject.push(q);
+      }
+    }
+    if (allInSubject.length === 0) {
+      grid.innerHTML = '';
+      empty.innerHTML = '<p>当前科目没有收藏的题目</p><p style="font-size:0.85rem;margin-top:8px">点击题目卡片上的 ☆ 即可收藏</p>';
+      return;
+    }
+    // Show these questions (add chapterName)
+    const diffLabel = { easy: '⭐ 基础', medium: '⭐⭐ 中等', hard: '⭐⭐⭐ 困难' };
+    const withChapter = allInSubject.map(q => {
+      const ch = questionData[currentSubject].chapters.find(c => c.questions.some(cq => cq.id === q.id));
+      return { ...q, chapterName: ch ? ch.name : '' };
+    });
+    grid.innerHTML = withChapter.map((q, i) => renderQuestionHTML(q, i, diffLabel)).join('');
+    empty.textContent = '';
+    return;
+  }
+  const diffLabel = { easy: '⭐ 基础', medium: '⭐⭐ 中等', hard: '⭐⭐⭐ 困难' };
+  grid.innerHTML = allQs.map((q, i) => renderQuestionHTML(q, i, diffLabel)).join('');
+  empty.textContent = '';
+}
+
+function renderQuestionHTML(q, i, diffLabel) {
+  const status = progress[q.id] || 'todo';
+  const isBookmarked = bookmarks.has(q.id);
+  const completedClass = status === 'done' ? ' completed' : status === 'wrong' ? ' wrong' : '';
+  const diffClass = `badge-diff ${q.diff}`;
+  const doneActive = status === 'done' ? ' btn-done' : '';
+  const wrongActive = status === 'wrong' ? ' btn-wrong' : '';
+  return `
+    <div class="question-card${completedClass}" id="card-${q.id}">
+      <div class="question-header">
+        <span class="question-number">#${(i+1)} · ${q.chapterName || ''}</span>
+        <div class="question-meta">
+          <span class="badge ${diffClass}">${diffLabel[q.diff]}</span>
+          <button class="btn-bookmark${isBookmarked ? ' active' : ''}" onclick="event.stopPropagation();toggleBookmark('${q.id}', this)" title="收藏">${isBookmarked ? '★' : '☆'}</button>
+          ${status === 'done' ? '<span class="badge" style="background:#d1fae5;color:#065f46">✓ 已掌握</span>' : ''}
+          ${status === 'wrong' ? '<span class="badge" style="background:#fee2e2;color:#991b1b">✗ 做错了</span>' : ''}
+        </div>
+      </div>
+      <div class="question-body">${q.q}</div>
+      <div class="question-options">
+        ${q.options.map((opt, oi) => `
+          <div class="question-option" id="opt-${q.id}-${oi}" onclick="event.stopPropagation();selectOption('${q.id}', ${oi}, ${q.answer})">${opt}</div>
+        `).join('')}
+      </div>
+      <div class="answer-section" id="answer-${q.id}" style="display:none">
+        <div style="font-weight:700; margin-bottom:8px; color:var(--primary)">📝 正确答案：${String.fromCharCode(65 + q.answer)}</div>
+        <div class="solution">${q.solution}</div>
+        <div class="answer-tags">
+          ${(q.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="q-actions-big" onclick="event.stopPropagation()">
+        <button class="btn-action btn-green${doneActive}" onclick="setQuestionStatus('${q.id}', 'done')">
+          ✓ ${status === 'done' ? '已掌握' : '会做'}
+        </button>
+        <button class="btn-action btn-red${wrongActive}" onclick="setQuestionStatus('${q.id}', 'wrong')">
+          ✗ ${status === 'wrong' ? '已标记' : '做错了'}
+        </button>
+        <button class="btn-action btn-blue" onclick="event.stopPropagation();revealAnswer('${q.id}')">
+          👁 查看答案
+        </button>
+      </div>
+    </div>`;
+}
+
+function resetProgress() {
+  if (confirm('确定要重置所有学习进度吗？此操作不可恢复。')) {
+    progress = {};
+    saveProgress();
+    updateStats();
+    showToast('进度已重置');
+    if (currentSubject) renderQuestions();
+    renderSubjectCards();
+  }
+}
+
+function setQuestionStatus(qid, status) {
+  if (progress[qid] === status) {
+    delete progress[qid];
+  } else {
+    progress[qid] = status;
+  }
+  saveProgress();
+  updateStats();
+  renderQuestions();
+  renderSubjectCards();
+}
+
+// ============ THEME ============
+function loadTheme() {
+  const theme = localStorage.getItem('kaoyan-math-theme') || 'light';
+  document.documentElement.setAttribute('data-theme', theme);
+  updateThemeBtn(theme);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme');
+  const next = current === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', next);
+  localStorage.setItem('kaoyan-math-theme', next);
+  updateThemeBtn(next);
+}
+
+function updateThemeBtn(theme) {
+  document.getElementById('themeBtn').textContent = theme === 'dark' ? '☀️' : '🌙';
+}
+
+// ============ PAGE NAVIGATION ============
+const allPages = ['statsPage','mathPage','englishPage','politicsPage','profPage','questionPage'];
+let currentPage = 'frontPage';
+
+function hideAllPages() {
+  document.getElementById('frontPage').classList.add('hidden');
+  allPages.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.remove('visible'); el.classList.add('page-hidden'); }
+  });
+}
+
+function navigateTo(section) {
+  hideAllPages();
+  currentPage = section;
+  let pageId;
+  switch(section) {
+    case 'stats': pageId = 'statsPage'; updateStatsDetailPage(); break;
+    case 'math': pageId = 'mathPage'; updateMathPageProgress(); break;
+    case 'english': pageId = 'englishPage'; break;
+    case 'politics': pageId = 'politicsPage'; break;
+    case 'prof': pageId = 'profPage'; break;
+  }
+  if (pageId) {
+    const el = document.getElementById(pageId);
+    if (el) { el.classList.remove('page-hidden'); el.classList.add('page-visible'); }
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBackToFront() {
+  allPages.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.remove('visible','page-visible'); el.classList.add('page-hidden'); }
+  });
+  document.getElementById('frontPage').classList.remove('hidden');
+  currentPage = 'frontPage';
+  currentSubject = null;
+  updateStats();
+  document.getElementById('searchInput') && (document.getElementById('searchInput').value = '');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ TREE WATERING CHECK-IN ============
+function getCheckinDates() {
+  const saved = localStorage.getItem('kaoyan-math-checkin-dates');
+  if (saved) { try { return JSON.parse(saved); } catch(e) { return []; } }
+  return [];
+}
+function waterTree() {
+  const today = new Date().toISOString().split('T')[0];
+  const dates = getCheckinDates();
+  if (dates.includes(today)) {
+    showToast('今天已经浇过水啦 🌱');
+    return;
+  }
+  dates.push(today);
+  localStorage.setItem('kaoyan-math-checkin-dates', JSON.stringify(dates));
+
+  // Animate
+  const stage = document.getElementById('treeStage');
+  stage.classList.add('watering');
+  spawnWaterDrops();
+  setTimeout(() => stage.classList.remove('watering'), 500);
+
+  // Update UI
+  updateTreeDisplay();
+  recordStudyDate();
+  updateStats();
+  showToast('🌱 浇水成功！小树又长大了一点');
+}
+function spawnWaterDrops() {
+  const container = document.getElementById('waterDrops');
+  let html = '';
+  for (let i = 0; i < 12; i++) {
+    const left = 25 + Math.random() * 50;
+    const delay = Math.random() * 0.4;
+    const size = 4 + Math.random() * 4;
+    html += `<div class="water-drop" style="left:${left}%;width:${size}px;height:${size*1.8}px;animation-delay:${delay}s"></div>`;
+  }
+  container.innerHTML = html;
+  setTimeout(() => { container.innerHTML = ''; }, 1500);
+}
+function calcCheckinStreak() {
+  const dates = getCheckinDates().sort();
+  if (dates.length === 0) return 0;
+  const today = new Date().toISOString().split('T')[0];
+  let streak = 0;
+  const check = new Date();
+  if (dates[dates.length - 1] !== today) {
+    const lastDate = new Date(dates[dates.length - 1]);
+    const diffDays = Math.floor((new Date() - lastDate) / 86400000);
+    if (diffDays > 1) return 0;
+    check.setDate(check.getDate() - 1);
+  }
+  for (let i = 0; i < 365; i++) {
+    const dStr = check.toISOString().split('T')[0];
+    if (dates.includes(dStr)) { streak++; check.setDate(check.getDate() - 1); }
+    else break;
+  }
+  return streak;
+}
+function getGinkgoStage(streak) {
+  return 4; // Always fully grown
+}
+function updateTreeDisplay() {
+  const streak = calcCheckinStreak();
+  const stages = getCheckinDates().length;
+  const stg = getGinkgoStage(streak);
+
+  const el = (id) => document.getElementById(id);
+  if (el('stTreeDays')) el('stTreeDays').textContent = '累计 ' + stages + ' 天';
+  const scene = document.getElementById('ginkgoScene');
+  if (scene) {
+    scene.className = 'ginkgo-scene stage-' + stg;
+  }
+  const btn = document.getElementById('btnWater');
+  const btnText = document.getElementById('waterBtnText');
+  const today = new Date().toISOString().split('T')[0];
+  if (getCheckinDates().includes(today)) {
+    if (btn) { btn.classList.add('done'); }
+    if (btnText) btnText.textContent = '已打卡 ✓';
+    if (el('stWaterMsg')) el('stWaterMsg').textContent = '今天已浇水，银杏树很开心 ~';
+  } else {
+    if (btn) { btn.classList.remove('done'); }
+    if (btnText) btnText.textContent = '浇水打卡';
+    if (el('stWaterMsg')) el('stWaterMsg').textContent = '移动鼠标和银杏树互动 ~';
+  }
+
+  if (el('stStreak')) el('stStreak').textContent = streak + '天';
+  if (el('spStreak')) el('spStreak').textContent = streak + '天';
+}
+
+// ============ GINKGO MOUSE INTERACTION ============
+function setupTreeInteraction() {
+  const scene = document.getElementById('ginkgoScene');
+  if (!scene) return;
+  const leaves = scene.querySelectorAll('.ginkgo-leaf');
+  const trunk = scene.querySelector('.ginkgo-trunk');
+
+  scene.addEventListener('mousemove', (e) => {
+    const rect = scene.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const mx = e.clientX - cx;
+    const dist = Math.abs(mx);
+    const influence = Math.max(0, 1 - dist / 200);
+
+    if (trunk) {
+      const sway = mx * 0.01 * influence;
+      trunk.style.transform = `translateX(-50%) rotate(${sway}deg)`;
+    }
+
+    leaves.forEach(leaf => {
+      const lr = leaf.getBoundingClientRect();
+      const lx = lr.left + lr.width/2 - rect.left;
+      const ly = lr.top + lr.height/2 - rect.top;
+      const ldist = Math.sqrt((e.clientX - rect.left - lx)**2 + (e.clientY - rect.top - ly)**2);
+      const li = Math.max(0, 1 - ldist / 130);
+      const dx = (e.clientX - rect.left - lx) * 0.05 * li;
+      const dy = (e.clientY - rect.top - ly) * 0.03 * li;
+      leaf.style.transform = `translate(${dx}px, ${dy}px) scale(${1 + li * 0.08})`;
+    });
+  });
+
+  scene.addEventListener('mouseleave', () => {
+    if (trunk) trunk.style.transform = 'translateX(-50%) rotate(0deg)';
+    leaves.forEach(leaf => { leaf.style.transform = ''; });
+  });
+}
+
+function updateStatsDetailPage() {
+  updateTreeDisplay();
+  setTimeout(() => setupTreeInteraction(), 100);
+  const doneTotal = countDoneTotal();
+  const totalQ = countTotal();
+  const pct = totalQ > 0 ? Math.round(doneTotal / totalQ * 100) : 0;
+  let wrongCount = 0;
+  for (const subj of Object.values(questionData)) {
+    for (const ch of subj.chapters) {
+      for (const q of ch.questions) { if (progress[q.id] === 'wrong') wrongCount++; }
+    }
+  }
+  const allDone = doneTotal + wrongCount;
+  const acc = allDone > 0 ? Math.round(doneTotal / allDone * 100) : 0;
+  const el = (id) => document.getElementById(id);
+  if (el('stTotal')) el('stTotal').textContent = totalQ;
+  if (el('stDone')) el('stDone').textContent = doneTotal;
+  if (el('stPct')) el('stPct').textContent = pct + '%';
+  if (el('stWrong')) el('stWrong').textContent = wrongCount;
+  if (el('stBookmark')) el('stBookmark').textContent = bookmarks.size;
+  if (el('stAcc')) el('stAcc').textContent = acc + '%';
+  if (el('stGaoshu')) el('stGaoshu').textContent = countDoneBySubject('gaoshu') + '/' + countBySubject('gaoshu');
+  if (el('stXiandai')) el('stXiandai').textContent = countDoneBySubject('xiandai') + '/' + countBySubject('xiandai');
+  if (el('stGailv')) el('stGailv').textContent = countDoneBySubject('gailv') + '/' + countBySubject('gailv');
+
+  // Study Calendar (detail)
+  const studyDates = getStudyDates();
+  if (el('stStudyDays')) el('stStudyDays').textContent = studyDates.length + '天';
+  const calContainer = document.getElementById('stCalDays');
+  const calMonth = document.getElementById('stCalMonth');
+  if (calContainer) {
+    const dateSet = new Set(studyDates);
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = today.getMonth();
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const todayStr = today.toISOString().split('T')[0];
+    if (calMonth) {
+      const mNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+      calMonth.textContent = mNames[month];
+    }
+    const startOffset = firstDay === 0 ? 6 : firstDay - 1;
+    let html = '';
+    for (let i = 0; i < startOffset; i++) html += '<div class="sc-day other-month"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+      const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+      const studied = dateSet.has(dStr);
+      const isToday = dStr === todayStr;
+      let cls = 'sc-day';
+      if (studied) cls += ' studied';
+      if (isToday) cls += ' today';
+      html += `<div class="${cls}">${d}</div>`;
+    }
+    calContainer.innerHTML = html;
+  }
+
+  // Embedded Knowledge Graph
+  setTimeout(() => renderEmbeddedKnowledgeGraph(), 300);
+
+  // Proficiency bars
+  const pl = document.getElementById('stProfList');
+  if (pl) {
+    const prof = getTagProficiency();
+    const entries = Object.entries(prof).sort((a, b) => b[1] - a[1]);
+    if (entries.length === 0) {
+      pl.innerHTML = '<p style="text-align:center;color:var(--text-muted)">完成题目后显示各知识点熟练度</p>';
+    } else {
+      pl.innerHTML = entries.map(([tag, pct]) => {
+        const cls = pct >= 80 ? 'high' : pct >= 40 ? 'mid' : 'low';
+        return `<div class="prof-item"><span class="prof-tag">${tag}</span><div class="prof-bar-wrap"><div class="prof-bar-fill ${cls}" style="width:${Math.max(4,pct)}%">${pct}%</div></div></div>`;
+      }).join('');
+    }
+  }
+}
+
+function updateMathPageProgress() {
+  // Update subject card progress bars on math page
+  const gaoshuDone = countDoneBySubject('gaoshu');
+  const gaoshuTotal = countBySubject('gaoshu');
+  const xiandaiDone = countDoneBySubject('xiandai');
+  const xiandaiTotal = countBySubject('xiandai');
+  const gailvDone = countDoneBySubject('gailv');
+  const gailvTotal = countBySubject('gailv');
+  const el = (id) => document.getElementById(id);
+  if (el('gaoshuProgress')) el('gaoshuProgress').textContent = `${gaoshuDone} / ${gaoshuTotal} 题已完成`;
+  if (el('gaoshuBar')) el('gaoshuBar').style.width = gaoshuTotal > 0 ? (gaoshuDone / gaoshuTotal * 100) + '%' : '0%';
+  if (el('xiandaiProgress')) el('xiandaiProgress').textContent = `${xiandaiDone} / ${xiandaiTotal} 题已完成`;
+  if (el('xiandaiBar')) el('xiandaiBar').style.width = xiandaiTotal > 0 ? (xiandaiDone / xiandaiTotal * 100) + '%' : '0%';
+  if (el('gailvProgress')) el('gailvProgress').textContent = `${gailvDone} / ${gailvTotal} 题已完成`;
+  if (el('gailvBar')) el('gailvBar').style.width = gailvTotal > 0 ? (gailvDone / gailvTotal * 100) + '%' : '0%';
+}
+
+// ============ SUBJECT NAVIGATION (Math sub-pages → Questions) ============
+function selectSubject(subjectKey) {
+  currentSubject = subjectKey;
+  currentChapter = 'all';
+  currentDiff = 'all';
+  currentStatus = 'all';
+
+  // Hide mathPage, show questionPage
+  document.getElementById('mathPage').classList.remove('page-visible');
+  document.getElementById('mathPage').classList.add('page-hidden');
+  document.getElementById('questionPage').classList.add('visible');
+  currentPage = 'question';
+  document.getElementById('questionSectionSubtitle').textContent =
+    `${countBySubject(subjectKey)} 题`;
+  document.getElementById('navSearchWrap').style.display = '';
+  document.getElementById('navSearchInput').value = '';
+
+  renderChapterFilter();
+  renderQuestions();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showSubjects() {
+  currentSubject = null;
+  // Switch back to math page
+  document.getElementById('questionPage').classList.remove('visible');
+  document.getElementById('mathPage').classList.remove('page-hidden');
+  document.getElementById('mathPage').classList.add('page-visible');
+  currentPage = 'math';
+  updateMathPageProgress();
+  document.getElementById('navSearchWrap').style.display = 'none';
+  document.getElementById('navSearchInput').value = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderChapterFilter() {
+  if (!currentSubject) return;
+  const container = document.getElementById('chapterFilter');
+  if (!container) return;
+  const chapters = questionData[currentSubject].chapters;
+  let html = `<button class="filter-chip ${currentChapter === 'all' ? 'active' : ''}" data-ch="all" onclick="filterByChapter('all', this)">全部章节</button>`;
+  chapters.forEach(ch => {
+    const active = currentChapter === ch.id ? ' active' : '';
+    html += `<button class="filter-chip${active}" data-ch="${ch.id}" onclick="filterByChapter('${ch.id}', this)">${ch.name}</button>`;
+  });
+  container.innerHTML = html;
+
+  // Also render diff and status filters in sidebar
+  const diffContainer = document.getElementById('diffFilter');
+  if (diffContainer) {
+    diffContainer.innerHTML = `
+      <button class="filter-chip ${currentDiff==='all'?'active':''}" data-diff="all" onclick="filterByDiff('all', this)">全部难度</button>
+      <button class="filter-chip ${currentDiff==='easy'?'active':''}" data-diff="easy" onclick="filterByDiff('easy', this)">⭐ 基础</button>
+      <button class="filter-chip ${currentDiff==='medium'?'active':''}" data-diff="medium" onclick="filterByDiff('medium', this)">⭐⭐ 中等</button>
+      <button class="filter-chip ${currentDiff==='hard'?'active':''}" data-diff="hard" onclick="filterByDiff('hard', this)">⭐⭐⭐ 困难</button>`;
+  }
+  const statusContainer = document.getElementById('statusFilter');
+  if (statusContainer) {
+    statusContainer.innerHTML = `
+      <button class="filter-chip ${currentStatus==='all'?'active':''}" data-status="all" onclick="filterByStatus('all', this)">全部状态</button>
+      <button class="filter-chip ${currentStatus==='todo'?'active':''}" data-status="todo" onclick="filterByStatus('todo', this)">未完成</button>
+      <button class="filter-chip ${currentStatus==='done'?'active':''}" data-status="done" onclick="filterByStatus('done', this)">已完成</button>
+      <button class="filter-chip ${currentStatus==='wrong'?'active':''}" data-status="wrong" onclick="filterByStatus('wrong', this)">做错了</button>`;
+  }
+}
+
+// ============ FILTERING ============
+function filterByChapter(chId, btn) {
+  currentChapter = chId;
+  document.querySelectorAll('#chapterFilter .filter-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderQuestions();
+}
+
+function filterByDiff(diff, btn) {
+  currentDiff = diff;
+  document.querySelectorAll('#diffFilter .filter-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderQuestions();
+}
+
+function filterByStatus(status, btn) {
+  currentStatus = status;
+  document.querySelectorAll('#statusFilter .filter-chip').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  renderQuestions();
+}
+
+function getFilteredQuestions() {
+  if (!currentSubject) return [];
+  let chapters = questionData[currentSubject].chapters;
+  if (currentChapter !== 'all') {
+    chapters = chapters.filter(ch => ch.id === currentChapter);
+  }
+
+  let allQuestions = [];
+  chapters.forEach(ch => {
+    ch.questions.forEach(q => {
+      let include = true;
+
+      // Difficulty filter
+      if (currentDiff !== 'all' && q.diff !== currentDiff) include = false;
+
+      // Status filter
+      const status = progress[q.id] || 'todo';
+      if (currentStatus === 'done' && status !== 'done') include = false;
+      if (currentStatus === 'wrong' && status !== 'wrong') include = false;
+      if (currentStatus === 'todo' && status !== 'todo') include = false;
+
+      if (include) allQuestions.push({ ...q, chapterName: ch.name });
+    });
+  });
+
+  // Search filter (use nav search input)
+  const searchTerm = (document.getElementById('navSearchInput')?.value || '').toLowerCase();
+  if (searchTerm) {
+    allQuestions = allQuestions.filter(q =>
+      q.q.toLowerCase().includes(searchTerm) ||
+      q.solution.toLowerCase().includes(searchTerm) ||
+      (q.tags || []).some(t => t.toLowerCase().includes(searchTerm)) ||
+      q.id.toLowerCase().includes(searchTerm)
+    );
+  }
+
+  return allQuestions;
+}
+
+// ============ MODE STATE ============
+let currentMode = 'list'; // 'list' | 'single'
+let singleQIndex = 0;
+let currentQuestions = [];
+
+// ============ RENDER QUESTIONS ============
+function renderQuestions() {
+  const questions = getFilteredQuestions();
+  currentQuestions = questions;
+  const grid = document.getElementById('questionsGrid');
+  const empty = document.getElementById('emptyState');
+  const singleContainer = document.getElementById('singleQContainer');
+
+  if (questions.length === 0) {
+    grid.innerHTML = '';
+    if (singleContainer) singleContainer.style.display = 'none';
+    const totalInSubject = questionData[currentSubject] ?
+      questionData[currentSubject].chapters.reduce((s, ch) => s + ch.questions.length, 0) : 0;
+    empty.innerHTML = totalInSubject === 0
+      ? '<p>题目数据加载中，请刷新页面重试</p>'
+      : '<p>没有匹配的题目，试试调整筛选条件</p><p style="font-size:0.85rem;margin-top:8px">当前科目共 ' + totalInSubject + ' 题</p>';
+    return;
+  }
+  empty.textContent = '';
+
+  if (currentMode === 'list') {
+    if (singleContainer) singleContainer.style.display = 'none';
+    grid.style.display = '';
+    renderListMode(questions, grid);
+  } else {
+    grid.style.display = 'none';
+    if (singleContainer) singleContainer.style.display = '';
+    singleQIndex = Math.min(singleQIndex, questions.length - 1);
+    renderSingleQuestion();
+  }
+
+  renderSubjectCards();
+}
+
+function renderListMode(questions, grid) {
+  const diffLabel = { easy: '⭐ 基础', medium: '⭐⭐ 中等', hard: '⭐⭐⭐ 困难' };
+  grid.innerHTML = questions.map((q, i) => {
+    const num = i + 1;
+    const status = progress[q.id] || 'todo';
+    const isBookmarked = bookmarks.has(q.id);
+    const completedClass = status === 'done' ? ' completed' : status === 'wrong' ? ' wrong' : '';
+    const diffClass = `badge-diff ${q.diff}`;
+    const doneActive = status === 'done' ? ' btn-done' : '';
+    const wrongActive = status === 'wrong' ? ' btn-wrong' : '';
+
+    return `
+    <div class="question-card${completedClass}" id="card-${q.id}">
+      <div class="question-header">
+        <span class="question-number">#${num} · ${q.chapterName}</span>
+        <div class="question-meta">
+          <span class="badge ${diffClass}">${diffLabel[q.diff]}</span>
+          <button class="btn-bookmark${isBookmarked ? ' active' : ''}" onclick="event.stopPropagation();toggleBookmark('${q.id}', this)" title="收藏">${isBookmarked ? '★' : '☆'}</button>
+          ${status === 'done' ? '<span class="badge" style="background:#d1fae5;color:#065f46">✓ 已掌握</span>' : ''}
+          ${status === 'wrong' ? '<span class="badge" style="background:#fee2e2;color:#991b1b">✗ 做错了</span>' : ''}
+        </div>
+      </div>
+      <div class="question-body">${q.q}</div>
+      <div class="question-options">
+        ${q.options.map((opt, oi) => `
+          <div class="question-option" id="opt-${q.id}-${oi}" onclick="event.stopPropagation();selectOption('${q.id}', ${oi}, ${q.answer})">${opt}</div>
+        `).join('')}
+      </div>
+      <div class="answer-section" id="answer-${q.id}" style="display:none">
+        <div style="font-weight:700; margin-bottom:8px; color:var(--primary)">📝 正确答案：${String.fromCharCode(65 + q.answer)}</div>
+        <div class="solution">${q.solution}</div>
+        <div class="answer-tags">
+          ${(q.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="q-actions-big" onclick="event.stopPropagation()">
+        <button class="btn-action btn-green${doneActive}" onclick="setQuestionStatus('${q.id}', 'done')">
+          ✓ ${status === 'done' ? '已掌握' : '会做'}
+        </button>
+        <button class="btn-action btn-red${wrongActive}" onclick="setQuestionStatus('${q.id}', 'wrong')">
+          ✗ ${status === 'wrong' ? '已标记' : '做错了'}
+        </button>
+        <button class="btn-action btn-blue" onclick="event.stopPropagation();revealAnswer('${q.id}')">
+          👁 查看答案
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ============ SINGLE QUESTION MODE ============
+function switchMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  singleQIndex = 0;
+  renderQuestions();
+}
+
+function renderSingleQuestion() {
+  const container = document.getElementById('singleQCard');
+  const progress = document.getElementById('singleQProgress');
+  if (!container || currentQuestions.length === 0) return;
+
+  const q = currentQuestions[singleQIndex];
+  const total = currentQuestions.length;
+  const num = singleQIndex + 1;
+  const status = window.progress ? (window.progress[q.id] || 'todo') : 'todo';
+  const isBookmarked = bookmarks ? bookmarks.has(q.id) : false;
+  const doneActive = status === 'done' ? ' btn-done' : '';
+  const wrongActive = status === 'wrong' ? ' btn-wrong' : '';
+  const diffLabel = { easy: '⭐ 基础', medium: '⭐⭐ 中等', hard: '⭐⭐⭐ 困难' };
+
+  progress.textContent = `${num} / ${total}`;
+
+  container.innerHTML = `
+    <div class="single-q-card">
+      <div class="single-q-num">
+        #${num} · ${q.chapterName || ''}
+        <span style="margin-left:8px" class="badge badge-diff ${q.diff}">${diffLabel[q.diff]}</span>
+        <button class="btn-bookmark${isBookmarked ? ' active' : ''}" onclick="toggleBookmark('${q.id}', this)" title="收藏" style="margin-left:6px">${isBookmarked ? '★' : '☆'}</button>
+        ${status === 'done' ? '<span class="badge" style="background:#d1fae5;color:#065f46;margin-left:6px">✓ 已掌握</span>' : ''}
+        ${status === 'wrong' ? '<span class="badge" style="background:#fee2e2;color:#991b1b;margin-left:6px">✗ 做错了</span>' : ''}
+      </div>
+      <div class="single-q-body">${q.q}</div>
+      <div class="single-q-options">
+        ${q.options.map((opt, oi) => `
+          <div class="single-q-opt" onclick="selectSingleOption('${q.id}', ${oi}, ${q.answer})">${opt}</div>
+        `).join('')}
+      </div>
+      <div id="singleAnswer-${q.id}" style="display:none;margin-bottom:20px;padding:16px;background:var(--surface-alt);border-radius:var(--radius-sm);animation:slideDown 0.35s ease">
+        <div style="font-weight:700;margin-bottom:8px;color:var(--primary)">📝 正确答案：${String.fromCharCode(65 + q.answer)}</div>
+        <div class="solution">${q.solution}</div>
+        <div class="answer-tags" style="margin-top:8px">
+          ${(q.tags || []).map(t => `<span class="tag">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="q-actions-big">
+        <button class="btn-action btn-green${doneActive}" onclick="setQuestionStatus('${q.id}', 'done')">
+          ✓ ${status === 'done' ? '已掌握' : '会做'}
+        </button>
+        <button class="btn-action btn-red${wrongActive}" onclick="setQuestionStatus('${q.id}', 'wrong')">
+          ✗ ${status === 'wrong' ? '已标记' : '做错了'}
+        </button>
+        <button class="btn-action btn-blue" onclick="revealAnswerSingle('${q.id}')">
+          👁 查看答案
+        </button>
+      </div>
+    </div>`;
+}
+
+// ============ OPTION SELECTION ============
+function selectOption(qid, oi, correctAnswer) {
+  // Mark all options for this question
+  for (let i = 0; i < 4; i++) {
+    const opt = document.getElementById('opt-' + qid + '-' + i);
+    if (!opt) continue;
+    opt.style.pointerEvents = 'none';
+    if (i === correctAnswer) {
+      opt.classList.add('correct');
+    } else if (i === oi && oi !== correctAnswer) {
+      opt.classList.add('wrong-choice');
+    }
+  }
+  // Auto-record: correct → done, wrong → wrong (if not already done)
+  const isCorrect = (oi === correctAnswer);
+  if (isCorrect) {
+    if (progress[qid] !== 'done') setQuestionStatus(qid, 'done');
+  } else {
+    if (progress[qid] !== 'done') setQuestionStatus(qid, 'wrong');
+  }
+  // Reveal answer section
+  revealAnswer(qid);
+  // Update card styling
+  updateCardStatus(qid);
+  updateStats();
+}
+
+function selectSingleOption(qid, oi, correctAnswer) {
+  const opts = document.querySelectorAll('#singleQCard .single-q-opt');
+  opts.forEach((opt, i) => {
+    opt.style.pointerEvents = 'none';
+    if (i === correctAnswer) {
+      opt.classList.add('correct');
+    } else if (i === oi && oi !== correctAnswer) {
+      opt.classList.add('wrong-choice');
+    }
+  });
+  // Auto-record
+  const isCorrect = (oi === correctAnswer);
+  if (isCorrect) {
+    if (progress[qid] !== 'done') setQuestionStatus(qid, 'done');
+  } else {
+    if (progress[qid] !== 'done') setQuestionStatus(qid, 'wrong');
+  }
+  revealAnswerSingle(qid);
+  updateSingleCardStatus(qid);
+  updateStats();
+}
+
+// Update card visual after auto-record
+function updateCardStatus(qid) {
+  const card = document.getElementById('card-' + qid);
+  if (!card) return;
+  const status = progress[qid] || 'todo';
+  card.classList.remove('completed', 'wrong');
+  if (status === 'done') card.classList.add('completed');
+  if (status === 'wrong') card.classList.add('wrong');
+  // Update action buttons
+  const actions = card.querySelector('.q-actions-big');
+  if (actions) {
+    const doneBtn = actions.querySelector('.btn-green');
+    const wrongBtn = actions.querySelector('.btn-red');
+    if (doneBtn) {
+      doneBtn.className = 'btn-action btn-green' + (status === 'done' ? ' btn-done' : '');
+      doneBtn.innerHTML = '✓ ' + (status === 'done' ? '已掌握' : '会做');
+    }
+    if (wrongBtn) {
+      wrongBtn.className = 'btn-action btn-red' + (status === 'wrong' ? ' btn-wrong' : '');
+      wrongBtn.innerHTML = '✗ ' + (status === 'wrong' ? '已标记' : '做错了');
+    }
+  }
+}
+
+function updateSingleCardStatus(qid) {
+  const container = document.getElementById('singleQCard');
+  if (!container) return;
+  const status = progress[qid] || 'todo';
+  const doneBtn = container.querySelector('.btn-green');
+  const wrongBtn = container.querySelector('.btn-red');
+  if (doneBtn) {
+    doneBtn.className = 'btn-action btn-green' + (status === 'done' ? ' btn-done' : '');
+    doneBtn.innerHTML = '✓ ' + (status === 'done' ? '已掌握' : '会做');
+  }
+  if (wrongBtn) {
+    wrongBtn.className = 'btn-action btn-red' + (status === 'wrong' ? ' btn-wrong' : '');
+    wrongBtn.innerHTML = '✗ ' + (status === 'wrong' ? '已标记' : '做错了');
+  }
+}
+
+function revealAnswer(qid) {
+  const el = document.getElementById('answer-' + qid);
+  if (el) {
+    if (el.style.display === 'none' || !el.style.display) {
+      el.style.display = 'block';
+      el.classList.add('answer-reveal');
+      // Highlight correct option
+      const q = findQuestionById(qid);
+      if (q) {
+        for (let i = 0; i < 4; i++) {
+          const opt = document.getElementById('opt-' + qid + '-' + i);
+          if (opt) {
+            if (i === q.answer) opt.classList.add('correct');
+            else opt.classList.remove('correct', 'wrong-choice');
+          }
+        }
+      }
+    } else {
+      el.style.display = 'none';
+      el.classList.remove('answer-reveal');
+    }
+  }
+}
+
+function revealAnswerSingle(qid) {
+  const el = document.getElementById('singleAnswer-' + qid);
+  if (el) {
+    if (el.style.display === 'none' || !el.style.display) {
+      el.style.display = 'block';
+      el.classList.add('answer-reveal');
+      const q = findQuestionById(qid);
+      const opts = document.querySelectorAll('#singleQCard .single-q-opt');
+      if (q) {
+        opts.forEach((opt, i) => {
+          if (i === q.answer) opt.classList.add('correct');
+          else opt.classList.remove('correct', 'wrong-choice');
+        });
+      }
+    } else {
+      el.style.display = 'none';
+      el.classList.remove('answer-reveal');
+    }
+  }
+}
+
+function prevQuestion() {
+  if (singleQIndex > 0) { singleQIndex--; renderSingleQuestion(); }
+}
+function nextQuestion() {
+  if (singleQIndex < currentQuestions.length - 1) { singleQIndex++; renderSingleQuestion(); }
+}
+
+// Keyboard navigation for single mode
+document.addEventListener('keydown', (e) => {
+  if (currentMode === 'single' && currentPage === 'question') {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prevQuestion(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); nextQuestion(); }
+  }
+});
+
+function toggleQuestion(qid) {
+  const card = document.getElementById('card-' + qid);
+  const wasExpanded = card.classList.contains('expanded');
+
+  // Close all others
+  document.querySelectorAll('.question-card.expanded').forEach(c => c.classList.remove('expanded'));
+
+  if (!wasExpanded) {
+    card.classList.add('expanded');
+    // Highlight correct/wrong options
+    const q = findQuestionById(qid);
+    if (q) {
+      q.options.forEach((_, oi) => {
+        const opt = document.getElementById(`opt-${qid}-${oi}`);
+        if (oi === q.answer) {
+          opt.classList.add('correct');
+        }
+      });
+    }
+  }
+}
+
+function findQuestionById(qid) {
+  for (const subj of Object.values(questionData)) {
+    for (const ch of subj.chapters) {
+      for (const q of ch.questions) {
+        if (q.id === qid) return q;
+      }
+    }
+  }
+  return null;
+}
+
+// ============ SEARCH ============
+function setupSearch() {
+  // Old search (hidden on question page, kept for compatibility)
+  const oldInput = document.getElementById('searchInput');
+  if (oldInput) {
+    let debounceTimer;
+    oldInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(() => { if (currentSubject) renderQuestions(); }, 300);
+    });
+  }
+  // Nav search
+  const navInput = document.getElementById('navSearchInput');
+  if (navInput) {
+    let debounceTimer2;
+    navInput.addEventListener('input', () => {
+      clearTimeout(debounceTimer2);
+      debounceTimer2 = setTimeout(() => { if (currentSubject) renderQuestions(); }, 300);
+    });
+  }
+}
+
+// ============ STATS ============
+function updateStats() {
+  const doneTotal = countDoneTotal();
+  const totalQ = countTotal();
+  const pct = totalQ > 0 ? Math.round(doneTotal / totalQ * 100) : 0;
+  let wrongCount = 0;
+  for (const subj of Object.values(questionData)) {
+    for (const ch of subj.chapters) {
+      for (const q of ch.questions) {
+        if (progress[q.id] === 'wrong') wrongCount++;
+      }
+    }
+  }
+  const allDone = doneTotal + wrongCount;
+  const acc = allDone > 0 ? Math.round(doneTotal / allDone * 100) : 0;
+
+  const el = (id) => document.getElementById(id);
+  // Stats panel on front page
+  if (el('spTotal')) el('spTotal').textContent = totalQ;
+  if (el('spDone')) el('spDone').textContent = doneTotal;
+  if (el('spPct')) el('spPct').textContent = pct + '%';
+  if (el('spWrong')) el('spWrong').textContent = wrongCount;
+  if (el('spBookmark')) el('spBookmark').textContent = bookmarks.size;
+  if (el('spAcc')) el('spAcc').textContent = acc + '%';
+
+  // Math badge
+  if (el('mathBadge')) el('mathBadge').textContent = totalQ + '题';
+
+}
+
+// ============ STUDY DATE TRACKING ============
+function getStudyDates() {
+  const saved = localStorage.getItem('kaoyan-math-study-dates');
+  if (saved) { try { return JSON.parse(saved); } catch(e) { return []; } }
+  return [];
+}
+function recordStudyDate() {
+  const today = new Date().toISOString().split('T')[0];
+  const dates = getStudyDates();
+  if (!dates.includes(today)) {
+    dates.push(today);
+    if (dates.length > 365) dates.shift();
+    localStorage.setItem('kaoyan-math-study-dates', JSON.stringify(dates));
+  }
+}
+function renderStudyHeatmap() {
+  renderStudyCalendar();
+}
+function renderStudyCalendar() {
+  const container = document.getElementById('scDaysGrid');
+  const monthLabel = document.getElementById('scMonth');
+  const countLabel = document.getElementById('spStudyDays');
+  if (!container) return;
+  const studyDates = new Set(getStudyDates());
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = today.getMonth(); // 0-indexed
+  const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const todayStr = today.toISOString().split('T')[0];
+
+  if (monthLabel) {
+    const monthNames = ['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+    monthLabel.textContent = monthNames[month];
+  }
+  if (countLabel) countLabel.textContent = studyDates.size + '天';
+
+  let html = '';
+  // Empty cells for days before month start (Monday-based: 0=Mon, convert from Sunday-based)
+  const startOffset = firstDay === 0 ? 6 : firstDay - 1; // Convert to Monday-start
+  for (let i = 0; i < startOffset; i++) {
+    html += '<div class="sc-day other-month"></div>';
+  }
+  for (let d = 1; d <= daysInMonth; d++) {
+    const dStr = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const studied = studyDates.has(dStr);
+    const isToday = dStr === todayStr;
+    let cls = 'sc-day';
+    if (studied) cls += ' studied';
+    if (isToday) cls += ' today';
+    html += `<div class="${cls}">${d}</div>`;
+  }
+  container.innerHTML = html;
+}
+
+// ============ MINI KNOWLEDGE GRAPH ============
+function renderMiniKnowledgeGraph() {
+  const container = document.getElementById('miniKgGrid');
+  if (!container) return;
+  const prof = getTagProficiency();
+  const entries = Object.entries(prof).sort((a, b) => b[1] - a[1]);
+  if (entries.length === 0) {
+    container.innerHTML = '<span style="font-size:0.78rem;color:var(--text-muted)">完成题目后显示知识点熟练度</span>';
+    return;
+  }
+  // Show top 20 tags
+  const top = entries.slice(0, 20);
+  container.innerHTML = top.map(([tag, pct]) => {
+    let color;
+    if (pct >= 80) color = '#10b981';
+    else if (pct >= 40) color = '#f59e0b';
+    else color = '#ef4444';
+    return `<span class="mini-kg-node" style="background:${color}" title="${tag}: ${pct}%">${tag} ${pct}%</span>`;
+  }).join('');
+}
+
+function renderSubjectCards() {
+  const el = (id) => document.getElementById(id);
+  const gaoshuDone = countDoneBySubject('gaoshu');
+  const gaoshuTotal = countBySubject('gaoshu');
+  const xiandaiDone = countDoneBySubject('xiandai');
+  const xiandaiTotal = countBySubject('xiandai');
+  const gailvDone = countDoneBySubject('gailv');
+  const gailvTotal = countBySubject('gailv');
+
+  if (el('gaoshuProgress')) el('gaoshuProgress').textContent = `${gaoshuDone} / ${gaoshuTotal} 题已完成`;
+  if (el('gaoshuBar')) el('gaoshuBar').style.width = gaoshuTotal > 0 ? (gaoshuDone / gaoshuTotal * 100) + '%' : '0%';
+  if (el('xiandaiProgress')) el('xiandaiProgress').textContent = `${xiandaiDone} / ${xiandaiTotal} 题已完成`;
+  if (el('xiandaiBar')) el('xiandaiBar').style.width = xiandaiTotal > 0 ? (xiandaiDone / xiandaiTotal * 100) + '%' : '0%';
+  if (el('gailvProgress')) el('gailvProgress').textContent = `${gailvDone} / ${gailvTotal} 题已完成`;
+  if (el('gailvBar')) el('gailvBar').style.width = gailvTotal > 0 ? (gailvDone / gailvTotal * 100) + '%' : '0%';
+}
+
+// ============ STREAK ============
+function checkStreak() {
+  const today = new Date().toDateString();
+  const lastDate = localStorage.getItem('kaoyan-math-last-date');
+  let streak = parseInt(localStorage.getItem('kaoyan-math-streak') || '0');
+
+  if (lastDate !== today) {
+    const yesterday = new Date(Date.now() - 86400000).toDateString();
+    if (lastDate === yesterday) {
+      streak++;
+    } else if (lastDate !== today) {
+      streak = 1;
+    }
+    localStorage.setItem('kaoyan-math-last-date', today);
+    localStorage.setItem('kaoyan-math-streak', streak.toString());
+  }
+  const el = (id) => document.getElementById(id);
+  if (el('statStreak')) el('statStreak').textContent = streak + '天';
+  if (el('spStreak')) el('spStreak').textContent = streak + '天';
+  // Sync tree streak
+  const treeStreak = calcCheckinStreak();
+  if (el('stStreak')) el('stStreak').textContent = treeStreak + '天';
+  if (el('stTreeDays')) el('stTreeDays').textContent = '累计 ' + getCheckinDates().length + ' 天';
+}
+
+// Track today's activity when answering questions
+const origSetQuestionStatus = setQuestionStatus;
+setQuestionStatus = function(qid, status) {
+  origSetQuestionStatus(qid, status);
+  recordStudyDate();
+  // Auto check-in on first answer of the day
+  const today = new Date().toISOString().split('T')[0];
+  if (!getCheckinDates().includes(today)) {
+    waterTreeSilent();
+  }
+  checkStreak();
+  updateStats();
+};
+
+function waterTreeSilent() {
+  const today = new Date().toISOString().split('T')[0];
+  const dates = getCheckinDates();
+  if (!dates.includes(today)) {
+    dates.push(today);
+    localStorage.setItem('kaoyan-math-checkin-dates', JSON.stringify(dates));
+  }
+}
+
+// ============ BACK TO TOP ============
+function setupBackTop() {
+  const btn = document.getElementById('backTop');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 500) {
+      btn.classList.add('visible');
+    } else {
+      btn.classList.remove('visible');
+    }
+  });
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ TOAST ============
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+// ============ ANIMATIONS ============
+// Intersection Observer for scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('animate-in');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.subject-card, .stat-card, .section-header').forEach(el => {
+    observer.observe(el);
+  });
+});
+
+// ============ KEYBOARD SHORTCUTS ============
+document.addEventListener('keydown', (e) => {
+  // Escape to go back
+  if (e.key === 'Escape' && currentSubject) {
+    showSubjects();
+  }
+  // Ctrl+K to focus search
+  if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+    e.preventDefault();
+    document.getElementById('searchInput').focus();
+  }
+});
+
+// ============ START ============
+init();
+</script>
+
+<!-- Stats Modal -->
+<div class="modal-overlay" id="statsModal" onclick="closeStatsModal(event)">
+  <div class="modal" onclick="event.stopPropagation()">
+    <h3>📊 学习统计</h3>
+    <div class="modal-stats" id="modalStatsGrid"></div>
+    <button class="modal-close" onclick="closeStatsModal()">关闭</button>
+  </div>
+</div>
+
+<!-- Knowledge Graph Modal -->
+<div class="modal-overlay" id="kgModal" onclick="closeKGModal(event)">
+  <div class="modal wide" onclick="event.stopPropagation()">
+    <h3>🗺️ 知识图谱 & 熟练度</h3>
+    <div class="kg-legend">
+      <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#10b981"></span> 熟练 ≥80%</span>
+      <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#f59e0b"></span> 掌握 40-80%</span>
+      <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#ef4444"></span> 薄弱 &lt;40%</span>
+      <span class="kg-legend-item"><span class="kg-legend-dot" style="background:#94a3b8"></span> 未练习</span>
+    </div>
+    <div class="kg-wrapper" id="kgCanvasWrap">
+      <canvas id="kgCanvas"></canvas>
+    </div>
+    <div class="prof-list" id="profList"></div>
+    <button class="modal-close" onclick="closeKGModal()">关闭</button>
+  </div>
+</div>
+
+<!-- ============ Splash Canvas Animation ============ -->
+<script>
+(function() {
+  const canvas = document.getElementById('splashCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H, mouseX, mouseY;
+  let particles = [];
+  const PARTICLE_COUNT = 70;
+  const CONNECT_DIST = 140;
+  const MOUSE_RADIUS = 180;
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  mouseX = W / 2;
+  mouseY = H / 2;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+  document.addEventListener('touchmove', e => {
+    mouseX = e.touches[0].clientX;
+    mouseY = e.touches[0].clientY;
+  }, { passive: true });
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * W;
+      this.y = Math.random() * H;
+      this.vx = (Math.random() - 0.5) * 0.6;
+      this.vy = (Math.random() - 0.5) * 0.6;
+      this.r = Math.random() * 1.8 + 0.6;
+      this.alpha = Math.random() * 0.5 + 0.2;
+    }
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+      if (this.x < -20) this.x = W + 20;
+      if (this.x > W + 20) this.x = -20;
+      if (this.y < -20) this.y = H + 20;
+      if (this.y > H + 20) this.y = -20;
+
+      // Mouse interaction - gentle repel
+      const dx = this.x - mouseX;
+      const dy = this.y - mouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < MOUSE_RADIUS && dist > 0) {
+        const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS * 0.03;
+        this.vx += (dx / dist) * force;
+        this.vy += (dy / dist) * force;
+      }
+      // Damping
+      const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+      if (speed > 1.2) {
+        this.vx = (this.vx / speed) * 1.2;
+        this.vy = (this.vy / speed) * 1.2;
+      }
+    }
+  }
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    particles.push(new Particle());
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, W, H);
+
+    // Draw lines between nearby particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < CONNECT_DIST) {
+          const alpha = (1 - dist / CONNECT_DIST) * 0.18;
+          ctx.strokeStyle = `rgba(129,140,248,${alpha})`;
+          ctx.lineWidth = 0.6;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw lines to mouse
+    for (const p of particles) {
+      const dx = p.x - mouseX;
+      const dy = p.y - mouseY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < MOUSE_RADIUS) {
+        const alpha = (1 - dist / MOUSE_RADIUS) * 0.3;
+        ctx.strokeStyle = `rgba(168,85,247,${alpha})`;
+        ctx.lineWidth = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+        ctx.lineTo(mouseX, mouseY);
+        ctx.stroke();
+      }
+    }
+
+    // Draw particles
+    for (const p of particles) {
+      ctx.fillStyle = `rgba(199,210,254,${p.alpha})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // Subtle glow around mouse
+    const glow = ctx.createRadialGradient(mouseX, mouseY, 0, mouseX, mouseY, 120);
+    glow.addColorStop(0, 'rgba(129,140,248,0.12)');
+    glow.addColorStop(0.5, 'rgba(129,140,248,0.04)');
+    glow.addColorStop(1, 'rgba(129,140,248,0)');
+    ctx.fillStyle = glow;
+    ctx.beginPath();
+    ctx.arc(mouseX, mouseY, 120, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function animate() {
+    for (const p of particles) p.update();
+    draw();
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+
+// Splash theme toggle
+let splashTheme = 'dark';
+function toggleSplashTheme() {
+  splashTheme = splashTheme === 'dark' ? 'light' : 'dark';
+  const btn = document.getElementById('splashThemeBtn');
+  if (splashTheme === 'dark') {
+    document.getElementById('splash').style.background = '#0a0a1a';
+    btn.textContent = '🌙';
+  } else {
+    document.getElementById('splash').style.background = '#f0f2ff';
+    btn.textContent = '☀️';
+  }
+}
+
+// Enter the main app
+function enterApp() {
+  const splash = document.getElementById('splash');
+  const app = document.getElementById('app');
+  splash.classList.add('hidden');
+  app.style.display = 'block';
+  void app.offsetWidth;
+  app.classList.add('visible');
+  recordStudyDate();
+  updateStats();
+  setTimeout(() => { window.scrollTo({ top: 0 }); }, 100);
+}
+
+// Go back: question→math→front→splash
+function goHome() {
+  if (currentPage === 'question') {
+    showSubjects();
+  } else if (currentPage !== 'frontPage') {
+    goBackToFront();
+  } else {
+    // On front page → go to splash
+    document.getElementById('app').classList.remove('visible');
+    document.getElementById('app').style.display = 'none';
+    document.getElementById('splash').classList.remove('hidden');
+    window.scrollTo({ top: 0 });
+  }
+}
+
+// Show stats modal
+function showStatsModal() {
+  const modal = document.getElementById('statsModal');
+  const grid = document.getElementById('modalStatsGrid');
+
+  const subjects = [
+    { key: 'gaoshu', name: '高等数学' },
+    { key: 'xiandai', name: '线性代数' },
+    { key: 'gailv', name: '概率统计' }
+  ];
+
+  let totalDone = 0, totalQ = 0, totalWrong = 0;
+  let html = '';
+
+  for (const s of subjects) {
+    let subjDone = 0, subjTotal = 0;
+    for (const ch of questionData[s.key].chapters) {
+      for (const q of ch.questions) {
+        subjTotal++;
+        if (progress[q.id] === 'done') subjDone++;
+        if (progress[q.id] === 'wrong') totalWrong++;
+      }
+    }
+    totalDone += subjDone;
+    totalQ += subjTotal;
+    const pct = subjTotal > 0 ? Math.round(subjDone / subjTotal * 100) : 0;
+    html += `<div class="modal-stat">
+      <div class="num">${subjDone}/${subjTotal}</div>
+      <div class="label">${s.name} (${pct}%)</div>
+    </div>`;
+  }
+
+  const allDone = totalDone + totalWrong;
+  const acc = allDone > 0 ? Math.round(totalDone / allDone * 100) : 0;
+  html += `<div class="modal-stat" style="grid-column:1/-1">
+    <div class="num">${totalDone}/${totalQ} · 错题${totalWrong} · 收藏${bookmarks.size}</div>
+    <div class="label">总完成 ${totalQ>0?Math.round(totalDone/totalQ*100):0}% · 正确率 ${acc}% · 打卡 ${localStorage.getItem('kaoyan-math-streak')||0}天</div>
+  </div>`;
+
+  grid.innerHTML = html;
+  modal.classList.add('show');
+}
+
+function closeStatsModal(e) {
+  if (e && e.target !== document.getElementById('statsModal')) return;
+  document.getElementById('statsModal').classList.remove('show');
+}
+</script>
+</body>
+</html>
